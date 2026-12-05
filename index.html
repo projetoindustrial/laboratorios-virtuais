@@ -99,14 +99,6 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 .cbody p{font-size:.88rem;line-height:1.45;flex:none}
 .cbody a{font-size:.8rem;word-break:normal;overflow-wrap:anywhere}
 
-.hero{padding:4px 0 6px}
-.eyebrow{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:2rem;line-height:1.15}
-.lead{margin:6px 0 0;color:var(--muted)}
-.stats{display:flex;gap:10px;margin:16px 0 14px}
-.stat{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 8px;text-align:center}
-.stat b{display:block;font-size:1.35rem;line-height:1.1}
-.stat span{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
 :root{--onaccent:#fff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--onaccent:#0c1420}}
 :root[data-theme="dark"]{--onaccent:#0c1420}
@@ -122,11 +114,22 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 .card.hl{outline:3px solid var(--accent);outline-offset:3px}
 .cbody .row .rr{display:flex;align-items:center;gap:4px}
 
-.hero{padding:18px 16px 16px;border:1px solid var(--border);border-radius:16px;margin-bottom:14px;background-color:color-mix(in srgb,var(--accent) 9%,var(--surface))}
-.hero[data-p="0"]{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px);background-size:28px 28px}
-.hero[data-p="1"]{background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.5px,transparent 1.6px);background-size:18px 18px}
-.hero[data-p="2"]{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,transparent) 0 2px,transparent 2px 16px)}
-.stat{background:var(--surface)}
+
+.hero{background:#0d1b2e;color:#fff;border-radius:18px;padding:20px 16px 16px;margin-bottom:14px}
+.eyebrow{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5bb0f0}
+.hero h1{font-size:2rem;line-height:1.12;margin:0;color:#fff}
+.lead{margin:8px 0 0;color:#bed0e6;font-size:.98rem}
+.tiles{display:flex;gap:8px;margin:18px 0 12px}
+.tile2{flex:1;min-width:0;aspect-ratio:1;max-width:72px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.tile2 svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.meta{margin:0 0 14px;font-size:.82rem;color:#8aa3c0}
+.hbtn{background:#5bb0f0;color:#0c1420}
+.note{padding:0}
+.note summary{cursor:pointer;font-weight:600;color:var(--text);padding:12px 16px;list-style:none;display:flex;justify-content:space-between}
+.note summary::-webkit-details-marker{display:none}
+.note summary::after{content:"\25BE";color:var(--muted)}
+.note[open] summary::after{transform:rotate(180deg)}
+.note p{margin:0;padding:0 16px 14px}
 </style>
 </head>
 <body>
@@ -134,14 +137,13 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <header class="hero">
     <p class="eyebrow">Projeto Industrial</p>
     <h1>Laboratórios Virtuais</h1>
-    <p class="lead">50 referências em engenharia, robótica, eletrônica, automação, processos e simulação.</p>
-    <div class="stats" id="stats"></div>
-    <button type="button" class="btn" id="surprise">Me surpreenda</button>
+    <p class="lead">Simuladores e projetos interativos para explorar engenharia, eletrônica, robótica, automação e processos.</p>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <p class="meta" id="meta"></p>
+    <button type="button" class="btn hbtn" id="surprise">Me surpreenda</button>
   </header>
 
-  <div class="note">
-    <strong>Como ler este catálogo.</strong> Cada item traz o link oficial e um resumo. Os links são referências para exploração. Nem todos foram testados em todas as funções, versões ou regiões. Alguns exigem cadastro, plano pago ou instalação. Para uso em engenharia, valide modelos e resultados com documentação técnica e profissionais habilitados. Simuladores didáticos não substituem ferramentas validadas.
-  </div>
+  <details class="note"><summary>Como ler este catálogo</summary><p>Cada item traz o link oficial e um resumo. Os links são referências para exploração. Nem todos foram testados em todas as funções, versões ou regiões. Alguns exigem cadastro, plano pago ou instalação. Para uso em engenharia, valide modelos e resultados com documentação técnica e profissionais habilitados. Simuladores didáticos não substituem ferramentas validadas.</p></details>
 
   <input id="q" class="search" type="search" placeholder="Buscar por nome, tema ou descrição…" aria-label="Buscar">
 
@@ -297,17 +299,6 @@ function renderCats(){
     b.addEventListener("click", () => { state.view = id; renderCats(); renderGrid(); });
     vb.appendChild(b);
   });
-  const st = $("stats");
-  if (!st.childElementCount) {
-    [[ITEMS.length, "referências"], [CATS.length, "categorias"], ["dez/2026", "atualizado"]].forEach(([n, t]) => {
-      const d = document.createElement("div");
-      d.className = "stat";
-      d.innerHTML = "<b></b><span></span>";
-      d.querySelector("b").textContent = String(n);
-      d.querySelector("span").textContent = t;
-      st.appendChild(d);
-    });
-  }
 }
 
 function favBtn(item){
@@ -447,7 +438,7 @@ $("surprise").addEventListener("click", () => {
   const pick = ITEMS[Math.floor(Math.random() * ITEMS.length)];
   state.cat = "all"; state.view = "all"; state.q = ""; $("q").value = "";
   order = [pick, ...shuffled(ITEMS.filter(i => i !== pick))];
-  randomTheme();
+  renderTiles();
   renderCats(); renderGrid();
   const el = $("grid").querySelector('[data-n="' + pick[0] + '"]');
   if (el) {
@@ -459,19 +450,31 @@ $("surprise").addEventListener("click", () => {
 $("shuffle").addEventListener("click", () => { order = shuffled(ITEMS); renderGrid(); });
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
 
-// Cor e padrão da capa mudam a cada abertura (e a cada "Me surpreenda").
-const HUES = [210, 160, 30, 280, 190, 340, 45, 120];
-const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
-function randomTheme(){
-  const h = HUES[Math.floor(Math.random() * HUES.length)];
-  const root = document.documentElement;
-  const dark = root.dataset.theme === "dark" || (root.dataset.theme !== "light" && darkMQ.matches);
-  root.style.setProperty("--accent", dark ? `hsl(${h} 75% 66%)` : `hsl(${h} 65% 31%)`);
-  document.querySelector(".hero").dataset.p = String(Math.floor(Math.random() * 3));
-  randomTheme.h = h;
+// Capa: 5 ícones de categoria sorteados a cada abertura (e a cada "Me surpreenda").
+const ICONS = [
+  '<path d="M24 6l15 8.5v19L24 42 9 33.5v-19z"/><path d="M9 14.5l15 8.5 15-8.5M24 23v19"/>',
+  '<path d="M4 24h8l4-9 6 18 6-18 4 9h12"/>',
+  '<circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3.5"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M37.5 10.5l-4 4M10.5 37.5l4-4"/>',
+  '<path d="M19 6h10M21 6v12L9 40h30L27 18V6M14 31h20"/>',
+  '<ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="2.5"/>',
+  '<path d="M10 40v-6l14-18 14 6M6 42h14M38 22l5-5M38 22l5 5"/><circle cx="24" cy="16" r="3"/><circle cx="10" cy="34" r="3"/>',
+  '<path d="M10 6v36M38 6v36M10 16h8M30 16h8M18 10v12M30 10v12M10 34h10M28 34h10"/><circle cx="24" cy="34" r="4"/>',
+  '<path d="M8 6v34h34"/><path d="M12 30C16 4 22 4 25 22c2 10 5 12 8 10s5-8 9-8"/>'
+];
+function renderTiles(){
+  const box = $("tiles");
+  box.innerHTML = "";
+  shuffled([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 5).forEach(i => {
+    const t = document.createElement("div");
+    t.className = "tile2";
+    t.style.background = `hsl(${PH_HUE["ABCDEFGH"[i]]} 45% 24%)`;
+    t.style.color = `hsl(${PH_HUE["ABCDEFGH"[i]]} 80% 78%)`;
+    t.innerHTML = '<svg viewBox="0 0 48 48">' + ICONS[i] + "</svg>";
+    box.appendChild(t);
+  });
 }
-darkMQ.addEventListener("change", () => randomTheme.h !== undefined && (document.documentElement.style.setProperty("--accent", (document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && darkMQ.matches)) ? `hsl(${randomTheme.h} 75% 66%)` : `hsl(${randomTheme.h} 65% 31%)`)));
-randomTheme();
+$("meta").textContent = `${ITEMS.length} referências · ${CATS.length} categorias · dez/2026`;
+renderTiles();
 renderCats();
 renderGrid();
 loadCovers();
