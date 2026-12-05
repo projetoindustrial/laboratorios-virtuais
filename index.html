@@ -72,6 +72,21 @@ header p{margin:0;color:var(--muted)}
 :root[data-theme="dark"] .ph{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 55% 80%)}
 .empty{display:none;padding:24px;text-align:center;color:var(--muted)}
 footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+
+.card{flex-direction:row;align-items:flex-start;gap:12px;padding:12px}
+.tile{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center}
+.tile img{display:block;border-radius:0;background:none;aspect-ratio:auto}
+.tile img.cover{width:100%;height:100%;object-fit:cover}
+.tile img.icon{width:62%;height:62%;object-fit:contain}
+.tile.tph{background:hsl(var(--h) 45% 90%);color:hsl(var(--h) 45% 26%);font-size:1.6rem;font-weight:700;border-color:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tile.tph{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 55% 80%)}}
+:root[data-theme="dark"] .tile.tph{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 55% 80%)}
+.cbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.cbody .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cbody h2{font-size:1rem;line-height:1.3}
+.cbody .tags{font-size:.74rem}
+.cbody p{font-size:.88rem;line-height:1.45;flex:none}
+.cbody a{font-size:.8rem;word-break:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -97,7 +112,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
 
   <footer>
-    Laboratórios Virtuais · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Imagens são a og:image que cada site declara; quando não há uma, o card mostra a inicial e a categoria.
+    Laboratórios Virtuais · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Miniaturas são a imagem ou o ícone que cada site declara; quando não há, o card mostra a inicial.
   </footer>
 </div>
 
@@ -193,9 +208,8 @@ const IMAGES = {
   49: "https://dashcaf.com/og-default.png"
 };
 
-// Itens cuja og:image é só logotipo: ficam com o placeholder mesmo que covers.json traga imagem.
-// Também ficam de fora os itens cuja única imagem achada é favicon/ícone/logotipo pequeno (esticaria e ficaria borrado no card).
-const NO_IMAGE = new Set([9, 26, 7, 10, 15, 16, 19, 20, 22, 28, 29, 30, 31, 32, 33, 34, 36, 38, 39, 48]);
+// Todas as imagens/ícones entram na miniatura quadrada (ícones ficam contidos, capas recortadas).
+const NO_IMAGE = new Set([]);
 const PH_HUE = {A:210, B:160, C:30, D:280, E:190, F:340, G:45, H:120};
 
 // covers.json (opcional, gerado por gerar_covers.py): { "número do item": "URL da imagem" }
@@ -254,34 +268,39 @@ function card(item){
   el.className = "card";
   const placeholder = () => {
     const d = document.createElement("div");
-    d.className = "ph";
+    d.className = "tile tph";
     d.style.setProperty("--h", String(PH_HUE[cat]));
-    d.innerHTML = "<b></b><span></span>";
-    d.querySelector("b").textContent = name.trim().charAt(0).toUpperCase();
-    d.querySelector("span").textContent = catName;
+    d.textContent = name.trim().charAt(0).toUpperCase();
     return d;
   };
+  let tile;
   if (IMAGES[n] && !NO_IMAGE.has(n)) {
+    tile = document.createElement("div");
+    tile.className = "tile";
     const img = document.createElement("img");
+    img.className = /favicon|apple-touch-icon|\.ico(\?|$)|\.svg(\?|$)|logo|icon/i.test(IMAGES[n]) ? "icon" : "cover";
     img.src = IMAGES[n];
-    img.alt = "Prévia de " + name;
+    img.alt = "Ícone de " + name;
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => img.replaceWith(placeholder());
-    el.appendChild(img);
+    img.onerror = () => tile.replaceWith(placeholder());
+    tile.appendChild(img);
   } else {
-    el.appendChild(placeholder());
+    tile = placeholder();
   }
-  el.insertAdjacentHTML("beforeend", `
-    <div class="top">
-      ${verified ? '<span class="badge">link lido</span>' : ""}
-    </div>
-    <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
-  el.querySelector("h2").textContent = name;
-  el.querySelector("p").textContent = desc;
-  el.querySelector(".tags").textContent = catName + " · " + tags;
-  const a = el.querySelector("a");
-  a.href = url; a.textContent = url;
+  el.appendChild(tile);
+  const body = document.createElement("div");
+  body.className = "cbody";
+  body.innerHTML = `
+    <div class="row"><h2></h2>${verified ? '<span class="badge">link lido</span>' : ""}</div>
+    <div class="tags"></div><p></p><a target="_blank" rel="noopener noreferrer"></a>`;
+  body.querySelector("h2").textContent = name;
+  body.querySelector("p").textContent = desc;
+  body.querySelector(".tags").textContent = catName;
+  const a = body.querySelector("a");
+  a.href = url;
+  try { a.textContent = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { a.textContent = url; }
+  el.appendChild(body);
   return el;
 }
 
