@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de projetos interativos</title>
+<meta name="description" content="50 referências de simulação e projetos interativos em engenharia, eletrônica, robótica, automação, processos e controle.">
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --text:#1b2a3a; --muted:#5b6b7c; --border:#dde4ec;
+  --accent:#1976d2; --badge:#e6f4ea; --badge-text:#1e6b35; --imgbg:#e9eef5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1420; --surface:#152131; --text:#e6edf5; --muted:#9aa9ba; --border:#263447;
+    --accent:#5bb0f0; --badge:#1d3a2a; --badge-text:#8fd8a4; --imgbg:#1d2c40;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1420; --surface:#152131; --text:#e6edf5; --muted:#9aa9ba; --border:#263447;
+  --accent:#5bb0f0; --badge:#1d3a2a; --badge-text:#8fd8a4; --imgbg:#1d2c40;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 48px}
+header h1{font-size:1.75rem;margin:0 0 6px}
+header p{margin:0;color:var(--muted)}
+.note{margin:18px 0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.92rem;color:var(--muted)}
+.note strong{color:var(--text)}
+
+.search{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;margin-bottom:12px}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+/* Caixa de categorias: recolhida por padrão, ocupa uma linha */
+.catbox{border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:14px}
+.catbox summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.catbox summary::-webkit-details-marker{display:none}
+.catbox summary::after{content:"▾";color:var(--muted);transition:transform .15s}
+.catbox[open] summary::after{transform:rotate(180deg)}
+.catbox summary .sub{font-weight:400;color:var(--muted);font-size:.9rem;margin-left:auto;margin-right:8px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0 12px 12px}
+.catbtn{text-align:left;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.catbtn b{display:block;font-size:.92rem}
+.catbtn span{display:block;font-size:.8rem;color:var(--muted)}
+.catbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.catbtn[aria-pressed="true"] b{color:var(--accent)}
+
+.count{font-size:.9rem;color:var(--muted);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;background:var(--imgbg);display:block}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{font-size:.8rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{font-size:.72rem;padding:3px 8px;border-radius:999px;background:var(--badge);color:var(--badge-text);white-space:nowrap}
+.card h2{font-size:1.05rem;margin:0}
+.card p{margin:0;font-size:.92rem;color:var(--muted);flex:1}
+.tags{font-size:.78rem;color:var(--muted)}
+.card a{color:var(--accent);font-size:.86rem;word-break:break-all;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.empty{display:none;padding:24px;text-align:center;color:var(--muted)}
+footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Catálogo de projetos interativos</h1>
+    <p>50 referências em engenharia, robótica, eletrônica, automação, processos e simulação.</p>
+  </header>
+
+  <div class="note">
+    <strong>Como ler este catálogo.</strong> Cada item traz o link oficial e um resumo. Os links são referências para exploração. Nem todos foram testados em todas as funções, versões ou regiões. Alguns exigem cadastro, plano pago ou instalação. Para uso em engenharia, valide modelos e resultados com documentação técnica e profissionais habilitados. Simuladores didáticos não substituem ferramentas validadas.
+  </div>
+
+  <input id="q" class="search" type="search" placeholder="Buscar por nome, tema ou descrição…" aria-label="Buscar">
+
+  <details class="catbox" id="catbox">
+    <summary><span id="curLabel">Todas as categorias</span><span class="sub" id="curCount"></span></summary>
+    <div class="catgrid" id="catgrid"></div>
+  </details>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
+
+  <footer>
+    Catálogo v2 · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Imagens são a og:image que cada site declara; quando o site não publica uma, o card fica só com texto.
+  </footer>
+</div>
+
+<script>
+const CATS = [
+  {id:"A", name:"Experiências 3D e engenharia industrial"},
+  {id:"B", name:"Eletrônica e circuitos"},
+  {id:"C", name:"Mecânica e fenômenos físicos"},
+  {id:"D", name:"Engenharia química e processos"},
+  {id:"E", name:"Ciência e laboratórios virtuais"},
+  {id:"F", name:"Robótica e simulação avançada"},
+  {id:"G", name:"Automação, PLC e plantas virtuais"},
+  {id:"H", name:"Controle de processos"}
+];
+
+// [número, nome, categoria, url, descrição, temas, link lido]
+const ITEMS = [
+  [1,"Things Workshop","A","https://www.things-workshop.com/","Modelos mecânicos e mecanismos em 3D, com explicações educativas sobre motores, engrenagens, robôs e objetos técnicos.","Engenharia mecânica · Modelos 3D · Educação",true],
+  [2,"Robotics Lab","A","https://robotics-lab-app.vercel.app/#uno","Laboratório didático para explorar placas como Arduino em 3D, consultar pinagem e conhecer componentes eletrônicos e robóticos.","Robótica · Eletrônica · Placas 3D",false],
+  [3,"BenchTwin","A","https://benchtwin.com/","Bancada virtual para montar circuitos e robôs, conectar componentes, programar microcontroladores e explorar ferramentas CAD e modelos 3D.","Eletrônica · CAD · Robótica · Simulação",false],
+  [4,"Beebox Studios – Interactive Demo","A","https://www.beeboxstudios.com/interactive-demo","Demonstrações de gêmeos digitais de equipamentos industriais: girar máquinas, visualizar cortes e explorar conjuntos e componentes.","Digital twin · Equipamentos · WebGL",true],
+  [5,"realvirtual","A","https://realvirtual.io/en/demo/","Plataforma de gêmeos digitais para manufatura, visualização 3D, planejamento de layout e simulação de fluxo de materiais e automação.","Digital twin · Manufatura · PLC",true],
+  [6,"Machinery Twin","A","https://machinerytwin.com/","Referência relacionada a gêmeos digitais de máquinas e conexão entre equipamentos, dados e visualização industrial.","Digital twin · Máquinas · Indústria",true],
+  [7,"ProtoTwin","A","https://prototwin.com/","Ambiente de simulação física para máquinas e sistemas automatizados, com foco em comportamento mecânico e validação virtual.","Simulação · Máquinas · Automação",false],
+
+  [8,"Wokwi","B","https://wokwi.com/","Simulador online de Arduino, ESP32 e Raspberry Pi Pico. Permite montar circuitos, escrever código e observar componentes funcionando.","Microcontroladores · IoT · Eletrônica",true],
+  [9,"Tinkercad Circuits","B","https://www.tinkercad.com/circuits","Simulador visual de circuitos eletrônicos e Arduino, com protoboard, componentes e instrumentos virtuais. Útil para aprendizagem e prototipagem.","Eletrônica · Arduino · Educação",true],
+  [10,"Falstad Circuit Simulator","B","https://falstad.com/circuit/","Simulador de circuitos com animação do fluxo de corrente. Permite visualizar tensões, correntes e comportamento dos componentes.","Circuitos · Eletricidade · Simulação",false],
+  [11,"Mokxi","B","https://mokxi.com/","Simulador de Arduino, ESP32, Pico e STM32 no navegador: monta-se o circuito na protoboard, escreve-se o código e executa-se a simulação. Possui versão gratuita e recursos pagos.","Microcontroladores · Eletrônica · Firmware",true],
+  [12,"Velxio – Electronics Simulator","B","https://velxio.dev/pt-br/electronics-simulator/","Simulador de eletrônica que combina montagem de circuitos, programação de placas e testes de firmware em ambiente virtual.","Eletrônica · Firmware · Circuitos",true],
+  [13,"PhysBox","B","https://physbox.io/","Plataforma de simulação no navegador que reúne eletrônica SPICE, análise de circuitos, PCB, CAD e simulação mecânica.","SPICE · CAD · Eletrônica",true],
+  [14,"Electrubit Lab","B","https://lab.electrubit.com/","Ambiente de laboratório eletrônico para explorar circuitos analógicos e digitais e atividades de aprendizagem.","Eletrônica · Analógico · Digital",false],
+  [15,"EasyEDA","B","https://easyeda.com/","Ferramenta de projeto eletrônico para desenhar esquemas, desenvolver placas de circuito impresso e visualizar projetos de PCB.","EDA · PCB · Projeto eletrônico",false],
+  [16,"EveryCircuit","B","https://everycircuit.com/","Aplicação de simulação de circuitos com visualização animada do comportamento elétrico e edição de componentes.","Circuitos · Simulação · Educação",false],
+  [17,"CircuitLab","B","https://www.circuitlab.com/","Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos.","Circuitos · Análise elétrica",false],
+
+  [18,"Physion","C","https://physion.net/","Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante.","Física · Mecânica · Juntas",false],
+  [19,"Working Model 2D","C","https://www.design-simulation.com/WM2DWeb/","Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos.","Mecânica · Cinemática · Dinâmica",false],
+  [20,"MotionGen","C","https://motiongen.io/","Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.","Mecanismos · Cinemática · Projeto",false],
+  [21,"Gear Generator","C","https://geargenerator.com/","Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.","Engrenagens · Transmissão · Mecânica",false],
+  [22,"507 Mechanical Movements","C","https://507movements.com/","Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.","Mecanismos · Biblioteca visual",false],
+  [23,"WebGL Fluid Simulation","C","https://paveldogreat.github.io/WebGL-Fluid-Simulation/","Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.","Fluidos · WebGL · Visualização",false],
+  [24,"Margo Engine Demos","C","https://demos.margoengine.com/","Coleção de demonstrações técnicas associadas a fenômenos físicos e sistemas como calor, hidráulica e mecanismos.","Física · Hidráulica · Demonstrações",false],
+
+  [25,"LearnChemE","D","https://learncheme.com/simulations/","Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.","Engenharia química · Processos · Educação",true],
+  [26,"CHOUPO","D","https://www.choupo.org/","Ferramentas e simulações de processos químicos e operações unitárias, incluindo destilação, reatores e balanços de massa e energia.","Engenharia química · Operações unitárias",true],
+  [27,"DWSIM","D","https://dwsim.org/","Simulador de processos químicos e termodinâmica para modelar fluxogramas, equipamentos, correntes e propriedades de processos.","Processos químicos · Termodinâmica · PFD",false],
+  [28,"OpenModelica","D","https://openmodelica.org/","Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle.","Modelagem · Sistemas físicos · Controle",false],
+
+  [29,"PhET","E","https://phet.colorado.edu/pt/","Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata.","Ciência · Física · Química",false],
+  [30,"oPhysics","E","https://ophysics.com/","Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo.","Física · Experimentos · Educação",false],
+  [31,"Walter Fendt","E","https://www.walter-fendt.de/html5/phen/","Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados.","Física · HTML5 · Educação",false],
+
+  [32,"Webots","F","https://cyberbotics.com/","Simulador robótico 3D com robôs, sensores, atuadores e ambientes físicos. Permite programar comportamentos e testar algoritmos de navegação e controle.","Robótica · Sensores · Simulação 3D",false],
+  [33,"Gazebo","F","https://gazebosim.org/","Plataforma de simulação robótica com ambientes, sensores, física e integração com ecossistemas de desenvolvimento como ROS.","Robótica · ROS · Simulação",false],
+  [34,"MuJoCo","F","https://mujoco.org/","Motor de física para simular sistemas articulados e robôs, utilizado em pesquisa, controle e aprendizagem por reforço.","Física · Robótica · Dinâmica",false],
+  [35,"PyBullet","F","https://pybullet.org/","Biblioteca de simulação física para robótica, dinâmica de corpos rígidos, colisões e testes de algoritmos de controle.","Robótica · Física · Python",false],
+  [36,"CoppeliaSim","F","https://www.coppeliarobotics.com/","Ambiente de simulação de robôs e automação com sensores, atuadores, manipuladores, scripts e cenas virtuais.","Robótica · Automação · Simulação",false],
+  [37,"NVIDIA Isaac Sim","F","https://developer.nvidia.com/isaac/sim","Plataforma de simulação e desenvolvimento robótico com ambientes 3D, sensores sintéticos e ferramentas para testar robôs e aplicações industriais.","Robótica · Simulação 3D · Sensores",true],
+  [38,"Drake","F","https://drake.mit.edu/","Caixa de ferramentas para modelagem, simulação, planejamento e controle de sistemas dinâmicos e robóticos.","Robótica · Controle · Planejamento",false],
+  [39,"RoboDK","F","https://robodk.com/","Software para programação offline e simulação de robôs industriais, com bibliotecas de braços robóticos e células de trabalho.","Robótica industrial · OLP · Células",false],
+  [40,"ABB RobotStudio","F","https://robotics.abb.com/product/robotstudio/","Ambiente da ABB para programação e simulação de robôs industriais e células robotizadas, com recursos de comissionamento virtual.","Robótica industrial · Simulação · ABB",false],
+
+  [41,"AUTRYX","G","https://autryx.online/","Laboratório de simulação industrial online: circuitos elétricos, PLC em Ladder multimarca, processos 3D, HMI e aulas virtuais. Roda no navegador.","PLC · Ladder · HMI · 3D",true],
+  [42,"ProfSims","G","https://profsims.com/","Coleção de simuladores de engenharia que abrange vibrações, estática, química, termodinâmica e circuitos elétricos.","Engenharia · Física · Química",false],
+  [43,"LiveSimulators","G","https://livesimulators.com/","Laboratório multidisciplinar de simulações de engenharia elétrica, mecânica, química, instrumentação e outras áreas.","Engenharia · Instrumentação · Simulação",true],
+  [44,"Sim Assist","G","https://www.sim-assist.com/","Ferramenta de simulação de automação que combina cenários 3D e programação de PLC em Structured Text, Ladder e Function Block Diagram.","Automação · PLC · 3D",false],
+  [45,"PLC Gym","G","https://plcgym.com/online-plc-simulator","Simulador de PLC com exemplos de máquinas e processos, como bombas, tanques e linhas de envase, para observar a resposta à lógica de controle.","PLC · Máquinas · Treinamento",false],
+  [46,"Leviuxe PLC Simulator","G","https://www.leviuxe.com/en/plc-simulator/","Ambiente de programação e simulação de PLC com Ladder e SCL, painel elétrico e cenários 3D com sensores, cilindros e transportadores.","PLC · Ladder · Fábrica 3D",true],
+  [47,"Studomate","G","https://studomate.com/en","Ferramenta de automação com recursos de GRAFCET, Ladder, HMI animada e cenas 3D para estudar sequências e sistemas de controle.","Automação · GRAFCET · HMI",false],
+  [48,"Virtual Lab","G","https://virtual-lab.in/","Laboratório virtual de engenharia com experimentos de transferência de calor e parâmetros ajustáveis, como vazão, temperatura e materiais.","Transferência de calor · Laboratório",false],
+
+  [49,"Dashcaf","H","https://dashcaf.com/","Simulador de sistemas dinâmicos por diagramas de blocos, com modelos de motores, transportadores, bombas, trocadores de calor e malhas PID.","Sistemas dinâmicos · PID · Processos",true],
+  [50,"Control Playground","H","https://control.terrypacker.com/","Laboratório de controle de processos com controladores PID, modelos dinâmicos, ruído, atraso e gráficos de resposta.","Controle · PID · Dinâmica",false]
+];
+
+// og:image declarada por cada site (lidas da página). Itens sem entrada ficam só com texto.
+// Excluídos de propósito: 9 (Tinkercad) e 26 (Choupo) publicam só o logotipo; 3 (BenchTwin) não pôde ser lido.
+const IMAGES = {
+  1:  "https://www.things-workshop.com/social/og.jpg",
+  4:  "https://www.beeboxstudios.com/og/default.jpg",
+  5:  "https://realvirtual.io/assets/images/digital-twin.png",
+  6:  "https://machinerytwin.com/og.png",
+  8:  "https://wokwi.com/images/social-cover.png?v=6",
+  11: "https://mokxi.com/og/pages/home.png",
+  12: "https://velxio.dev/og-image.png",
+  13: "https://physbox.io/assets/mesh_showcase.png",
+  25: "https://learncheme.com/wp-content/uploads/2021/08/flow_around_sphere_zoomed-300x296.png",
+  37: "https://developer.download.nvidia.com/images/isaac/nvidia-isaac-sim-og-1200x630.jpg",
+  41: "https://autryx.online/og-image.png",
+  43: "https://livesimulators.com/og-default.png",
+  46: "https://www.leviuxe.com/plc/og-en.png",
+  49: "https://dashcaf.com/og-default.png"
+};
+
+const state = {cat:"all", q:""};
+const $ = id => document.getElementById(id);
+
+function renderCats(){
+  const grid = $("catgrid");
+  grid.innerHTML = "";
+  const all = [{id:"all", name:"Todas as categorias"}, ...CATS];
+  all.forEach(c => {
+    const n = c.id === "all" ? ITEMS.length : ITEMS.filter(i => i[2] === c.id).length;
+    const b = document.createElement("button");
+    b.className = "catbtn";
+    b.setAttribute("aria-pressed", String(state.cat === c.id));
+    const label = c.id === "all" ? "Todas" : c.id;
+    b.innerHTML = `<b>${label === "Todas" ? "Todas" : label + ". " + c.name}</b><span>${n} ${n === 1 ? "referência" : "referências"}</span>`;
+    b.addEventListener("click", () => {
+      state.cat = c.id;
+      $("catbox").open = false;
+      renderCats(); renderGrid();
+    });
+    grid.appendChild(b);
+  });
+  const cur = CATS.find(c => c.id === state.cat);
+  $("curLabel").textContent = cur ? `${cur.id}. ${cur.name}` : "Todas as categorias";
+  const shown = ITEMS.filter(matchesCat).length;
+  $("curCount").textContent = `${shown} itens`;
+}
+
+function matchesCat(item){ return state.cat === "all" || item[2] === state.cat; }
+
+function matches(item){
+  if (!matchesCat(item)) return false;
+  if (!state.q) return true;
+  return (item[1] + " " + item[4] + " " + item[5]).toLowerCase().includes(state.q);
+}
+
+function card(item){
+  const [n, name, cat, url, desc, tags, verified] = item;
+  const catName = CATS.find(c => c.id === cat).name;
+  const el = document.createElement("article");
+  el.className = "card";
+  if (IMAGES[n]) {
+    const img = document.createElement("img");
+    img.src = IMAGES[n];
+    img.alt = "Prévia de " + name;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => img.remove();
+    el.appendChild(img);
+  }
+  el.insertAdjacentHTML("beforeend", `
+    <div class="top">
+      <span class="num">${String(n).padStart(2,"0")}</span>
+      ${verified ? '<span class="badge">link lido</span>' : ""}
+    </div>
+    <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
+  el.querySelector("h2").textContent = name;
+  el.querySelector("p").textContent = desc;
+  el.querySelector(".tags").textContent = catName + " · " + tags;
+  const a = el.querySelector("a");
+  a.href = url; a.textContent = url;
+  return el;
+}
+
+function renderGrid(){
+  const list = ITEMS.filter(matches);
+  $("grid").innerHTML = "";
+  list.forEach(i => $("grid").appendChild(card(i)));
+  $("count").textContent = `${list.length} de ${ITEMS.length} referências`;
+  $("empty").style.display = list.length ? "none" : "block";
+}
+
+$("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
+
+renderCats();
+renderGrid();
+</script>
+</body>
+</html>
