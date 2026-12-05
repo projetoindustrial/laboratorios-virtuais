@@ -73,7 +73,7 @@ header p{margin:0;color:var(--muted)}
 .empty{display:none;padding:24px;text-align:center;color:var(--muted)}
 footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
 
-.card{flex-direction:row;align-items:flex-start;gap:12px;padding:12px}
+.card.compact{flex-direction:row;align-items:flex-start;gap:12px;padding:12px}
 .tile{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center}
 .tile img{display:block;border-radius:0;background:none;aspect-ratio:auto}
 .tile img.cover{width:100%;height:100%;object-fit:cover}
@@ -208,7 +208,7 @@ const IMAGES = {
   49: "https://dashcaf.com/og-default.png"
 };
 
-// Todas as imagens/ícones entram na miniatura quadrada (ícones ficam contidos, capas recortadas).
+// Itens com capa (og:image) usam o card com banner; favicons/logotipos e itens sem imagem usam o card compacto.
 const NO_IMAGE = new Set([]);
 const PH_HUE = {A:210, B:160, C:30, D:280, E:190, F:340, G:45, H:120};
 
@@ -261,11 +261,46 @@ function matches(item){
   return (item[1] + " " + item[4] + " " + item[5]).toLowerCase().includes(state.q);
 }
 
+// Padrão 1: itens com imagem representativa (og:image) mantêm o card grande com banner.
+function bannerCard(item, catName){
+  const [n, name, cat, url, desc, tags, verified] = item;
+  const el = document.createElement("article");
+  el.className = "card";
+  const ph = () => {
+    const d = document.createElement("div");
+    d.className = "ph";
+    d.style.setProperty("--h", String(PH_HUE[cat]));
+    d.innerHTML = "<b></b><span></span>";
+    d.querySelector("b").textContent = name.trim().charAt(0).toUpperCase();
+    d.querySelector("span").textContent = catName;
+    return d;
+  };
+  const img = document.createElement("img");
+  img.src = IMAGES[n];
+  img.alt = "Prévia de " + name;
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => img.replaceWith(ph());
+  el.appendChild(img);
+  el.insertAdjacentHTML("beforeend", `
+    <div class="top">${verified ? '<span class="badge">link lido</span>' : ""}</div>
+    <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
+  el.querySelector("h2").textContent = name;
+  el.querySelector("p").textContent = desc;
+  el.querySelector(".tags").textContent = catName + " · " + tags;
+  const a = el.querySelector("a");
+  a.href = url; a.textContent = url;
+  return el;
+}
+
+// Padrão 2: sem imagem ou só com favicon/logotipo: card compacto com miniatura quadrada.
 function card(item){
   const [n, name, cat, url, desc, tags, verified] = item;
   const catName = CATS.find(c => c.id === cat).name;
+  const isIcon = u => /favicon|apple-touch-icon|\.ico(\?|$)|\.svg(\?|$)|logo|icon/i.test(u);
+  if (IMAGES[n] && !NO_IMAGE.has(n) && !isIcon(IMAGES[n])) return bannerCard(item, catName);
   const el = document.createElement("article");
-  el.className = "card";
+  el.className = "card compact";
   const placeholder = () => {
     const d = document.createElement("div");
     d.className = "tile tph";
@@ -278,7 +313,7 @@ function card(item){
     tile = document.createElement("div");
     tile.className = "tile";
     const img = document.createElement("img");
-    img.className = /favicon|apple-touch-icon|\.ico(\?|$)|\.svg(\?|$)|logo|icon/i.test(IMAGES[n]) ? "icon" : "cover";
+    img.className = "icon";
     img.src = IMAGES[n];
     img.alt = "Ícone de " + name;
     img.loading = "lazy";
