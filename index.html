@@ -60,6 +60,11 @@ header p{margin:0;color:var(--muted)}
 .tags{font-size:.78rem;color:var(--muted)}
 .card a{color:var(--accent);font-size:.86rem;word-break:break-all;text-decoration:none}
 .card a:hover{text-decoration:underline}
+.ph{width:100%;aspect-ratio:1200/630;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;background:hsl(var(--h) 45% 90%);color:hsl(var(--h) 45% 26%)}
+.ph b{font-size:2.2rem;line-height:1}
+.ph span{font-size:.72rem;opacity:.85}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ph{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 55% 80%)}}
+:root[data-theme="dark"] .ph{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 55% 80%)}
 .empty{display:none;padding:24px;text-align:center;color:var(--muted)}
 footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
 </style>
@@ -87,7 +92,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
 
   <footer>
-    Laboratórios Virtuais · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Imagens são a og:image que cada site declara; quando o site não publica uma, o card fica só com texto.
+    Laboratórios Virtuais · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Imagens são a og:image que cada site declara; quando não há uma, o card mostra a inicial e a categoria.
   </footer>
 </div>
 
@@ -183,6 +188,24 @@ const IMAGES = {
   49: "https://dashcaf.com/og-default.png"
 };
 
+// Itens cuja og:image é só logotipo: ficam com o placeholder mesmo que covers.json traga imagem.
+const NO_IMAGE = new Set([9, 26]);
+const PH_HUE = {A:210, B:160, C:30, D:280, E:190, F:340, G:45, H:120};
+
+// covers.json (opcional, gerado por gerar_covers.py): { "número do item": "URL da imagem" }
+async function loadCovers(){
+  try {
+    const r = await fetch("covers.json", {cache:"no-store"});
+    if (!r.ok) return;
+    const data = await r.json();
+    for (const [k, v] of Object.entries(data)) {
+      const n = Number(k);
+      if (v && !NO_IMAGE.has(n)) IMAGES[n] = v;
+    }
+    renderGrid();
+  } catch (e) { /* sem covers.json: segue com as imagens embutidas */ }
+}
+
 const state = {cat:"all", q:""};
 const $ = id => document.getElementById(id);
 
@@ -223,14 +246,25 @@ function card(item){
   const catName = CATS.find(c => c.id === cat).name;
   const el = document.createElement("article");
   el.className = "card";
-  if (IMAGES[n]) {
+  const placeholder = () => {
+    const d = document.createElement("div");
+    d.className = "ph";
+    d.style.setProperty("--h", String(PH_HUE[cat]));
+    d.innerHTML = "<b></b><span></span>";
+    d.querySelector("b").textContent = name.trim().charAt(0).toUpperCase();
+    d.querySelector("span").textContent = catName;
+    return d;
+  };
+  if (IMAGES[n] && !NO_IMAGE.has(n)) {
     const img = document.createElement("img");
     img.src = IMAGES[n];
     img.alt = "Prévia de " + name;
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => img.remove();
+    img.onerror = () => img.replaceWith(placeholder());
     el.appendChild(img);
+  } else {
+    el.appendChild(placeholder());
   }
   el.insertAdjacentHTML("beforeend", `
     <div class="top">
@@ -258,6 +292,7 @@ $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerC
 
 renderCats();
 renderGrid();
+loadCovers();
 </script>
 </body>
 </html>
