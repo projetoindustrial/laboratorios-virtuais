@@ -98,13 +98,39 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 .cbody .tags{font-size:.74rem}
 .cbody p{font-size:.88rem;line-height:1.45;flex:none}
 .cbody a{font-size:.8rem;word-break:normal;overflow-wrap:anywhere}
+
+.hero{padding:4px 0 6px}
+.eyebrow{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:2rem;line-height:1.15}
+.lead{margin:6px 0 0;color:var(--muted)}
+.stats{display:flex;gap:10px;margin:16px 0 14px}
+.stat{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.35rem;line-height:1.1}
+.stat span{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+:root{--onaccent:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--onaccent:#0c1420}}
+:root[data-theme="dark"]{--onaccent:#0c1420}
+.btn{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.views .chip{min-height:36px;font-size:.82rem}
+.fav{flex:none;border:0;background:none;color:var(--muted);font-size:1.35rem;line-height:1;min-width:40px;min-height:40px;margin:-8px -8px -8px 0;cursor:pointer}
+.fav[aria-pressed="true"]{color:#e0a100}
+.card.hl{outline:3px solid var(--accent);outline-offset:3px}
+.cbody .row .rr{display:flex;align-items:center;gap:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="hero">
+    <p class="eyebrow">Projeto Industrial</p>
     <h1>Laboratórios Virtuais</h1>
-    <p>50 referências em engenharia, robótica, eletrônica, automação, processos e simulação.</p>
+    <p class="lead">50 referências em engenharia, robótica, eletrônica, automação, processos e simulação.</p>
+    <div class="stats" id="stats"></div>
+    <button type="button" class="btn" id="surprise">Me surpreenda</button>
   </header>
 
   <div class="note">
@@ -113,10 +139,8 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 
   <input id="q" class="search" type="search" placeholder="Buscar por nome, tema ou descrição…" aria-label="Buscar">
 
-  <details class="catbox" id="catbox">
-    <summary><span id="curLabel">Todas as categorias</span><span class="sub" id="curCount"></span></summary>
-    <div class="catgrid" id="catgrid"></div>
-  </details>
+  <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+  <div class="chips views" id="views" role="group" aria-label="Filtros"></div>
 
   <div class="countrow"><div class="count" id="count"></div><button type="button" class="shuffle" id="shuffle">🎲 Embaralhar</button></div>
   <div class="grid" id="grid"></div>
@@ -237,37 +261,77 @@ async function loadCovers(){
   } catch (e) { /* sem covers.json: segue com as imagens embutidas */ }
 }
 
-const state = {cat:"all", q:""};
+const state = {cat:"all", q:"", view:"all"};
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("lv_favs") || "[]")); } catch (e) { /* sem armazenamento: favoritos só nesta visita */ }
+function saveFavs(){ try { localStorage.setItem("lv_favs", JSON.stringify([...favs])); } catch (e) { /* ignora */ } }
 const $ = id => document.getElementById(id);
 
 function renderCats(){
-  const grid = $("catgrid");
-  grid.innerHTML = "";
-  const all = [{id:"all", name:"Todas as categorias"}, ...CATS];
+  const box = $("chips");
+  box.innerHTML = "";
+  const all = [{id:"all", name:"Todas"}, ...CATS];
   all.forEach(c => {
-    const n = c.id === "all" ? ITEMS.length : ITEMS.filter(i => i[2] === c.id).length;
     const b = document.createElement("button");
-    b.className = "catbtn";
+    b.type = "button";
+    b.className = "chip";
     b.setAttribute("aria-pressed", String(state.cat === c.id));
-    const label = c.id === "all" ? "Todas" : c.id;
-    b.innerHTML = `<b>${label === "Todas" ? "Todas" : label + ". " + c.name}</b><span>${n} ${n === 1 ? "referência" : "referências"}</span>`;
-    b.addEventListener("click", () => {
-      state.cat = c.id;
-      $("catbox").open = false;
-      renderCats(); renderGrid();
-    });
-    grid.appendChild(b);
+    b.textContent = c.id === "all" ? "Todas" : c.name;
+    b.addEventListener("click", () => { state.cat = c.id; renderCats(); renderGrid(); });
+    box.appendChild(b);
   });
-  const cur = CATS.find(c => c.id === state.cat);
-  $("curLabel").textContent = cur ? `${cur.id}. ${cur.name}` : "Todas as categorias";
-  const shown = ITEMS.filter(matchesCat).length;
-  $("curCount").textContent = `${shown} itens`;
+  const vb = $("views");
+  vb.innerHTML = "";
+  [["all", "Todos"], ["saved", "Salvos (" + favs.size + ")"], ["verified", "Link lido"]].forEach(([id, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("aria-pressed", String(state.view === id));
+    b.textContent = label;
+    b.addEventListener("click", () => { state.view = id; renderCats(); renderGrid(); });
+    vb.appendChild(b);
+  });
+  const st = $("stats");
+  if (!st.childElementCount) {
+    [[ITEMS.length, "referências"], [CATS.length, "categorias"], [ITEMS.filter(i => i[6]).length, "links lidos"]].forEach(([n, t]) => {
+      const d = document.createElement("div");
+      d.className = "stat";
+      d.innerHTML = "<b></b><span></span>";
+      d.querySelector("b").textContent = String(n);
+      d.querySelector("span").textContent = t;
+      st.appendChild(d);
+    });
+  }
+}
+
+function favBtn(item){
+  const n = item[0];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "fav";
+  const paint = () => {
+    const on = favs.has(n);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", (on ? "Remover dos salvos: " : "Salvar: ") + item[1]);
+    b.textContent = on ? "\u2605" : "\u2606";
+  };
+  paint();
+  b.addEventListener("click", () => {
+    if (favs.has(n)) favs.delete(n); else favs.add(n);
+    saveFavs();
+    paint();
+    renderCats();
+    if (state.view === "saved") renderGrid();
+  });
+  return b;
 }
 
 function matchesCat(item){ return state.cat === "all" || item[2] === state.cat; }
 
 function matches(item){
   if (!matchesCat(item)) return false;
+  if (state.view === "saved" && !favs.has(item[0])) return false;
+  if (state.view === "verified" && !item[6]) return false;
   if (!state.q) return true;
   return (item[1] + " " + item[4] + " " + item[5]).toLowerCase().includes(state.q);
 }
@@ -296,6 +360,8 @@ function bannerCard(item, catName){
   el.insertAdjacentHTML("beforeend", `
     <div class="top">${verified ? '<span class="badge">link lido</span>' : ""}</div>
     <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
+  el.querySelector(".top").appendChild(favBtn(item));
+  el.dataset.n = String(n);
   el.querySelector("h2").textContent = name;
   el.querySelector("p").textContent = desc;
   el.querySelector(".tags").textContent = catName + " · " + tags;
@@ -338,8 +404,10 @@ function card(item){
   const body = document.createElement("div");
   body.className = "cbody";
   body.innerHTML = `
-    <div class="row"><h2></h2>${verified ? '<span class="badge">link lido</span>' : ""}</div>
+    <div class="row"><h2></h2><span class="rr">${verified ? '<span class="badge">link lido</span>' : ""}</span></div>
     <div class="tags"></div><p></p><a target="_blank" rel="noopener noreferrer"></a>`;
+  body.querySelector(".rr").appendChild(favBtn(item));
+  el.dataset.n = String(n);
   body.querySelector("h2").textContent = name;
   body.querySelector("p").textContent = desc;
   body.querySelector(".tags").textContent = catName;
@@ -366,9 +434,22 @@ function renderGrid(){
   $("grid").innerHTML = "";
   list.forEach(i => $("grid").appendChild(card(i)));
   $("count").textContent = `${list.length} de ${ITEMS.length} referências`;
+  $("empty").textContent = state.view === "saved" && !favs.size ? "Você ainda não salvou nenhum item. Toque na estrela de um card para guardar." : "Nenhum item encontrado com esse filtro.";
   $("empty").style.display = list.length ? "none" : "block";
 }
 
+$("surprise").addEventListener("click", () => {
+  const pick = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+  state.cat = "all"; state.view = "all"; state.q = ""; $("q").value = "";
+  order = [pick, ...shuffled(ITEMS.filter(i => i !== pick))];
+  renderCats(); renderGrid();
+  const el = $("grid").querySelector('[data-n="' + pick[0] + '"]');
+  if (el) {
+    el.classList.add("hl");
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    setTimeout(() => el.classList.remove("hl"), 2500);
+  }
+});
 $("shuffle").addEventListener("click", () => { order = shuffled(ITEMS); renderGrid(); });
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
 
