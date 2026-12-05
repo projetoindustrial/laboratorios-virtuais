@@ -124,9 +124,14 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 .eyebrow{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5bb0f0}
 .hero h1{font-size:2rem;line-height:1.12;margin:0;color:#fff}
 .lead{margin:8px 0 0;color:#bed0e6;font-size:.98rem}
-.tiles{display:flex;gap:8px;margin:18px 0 12px}
-.tile2{flex:1;min-width:0;aspect-ratio:1;max-width:72px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin:18px 0 12px}
+.tile2{border:0;background:none;padding:0;font:inherit;color:#bed0e6;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.tile2 .ico{width:100%;aspect-ratio:1;max-width:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.tile2:active .ico{transform:scale(.95)}
 .tile2 svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tile2 .lbl{font-size:.74rem;line-height:1.2;text-align:center}
+.tile2[aria-pressed="true"] .ico{outline:3px solid #5bb0f0;outline-offset:2px}
+.tile2[aria-pressed="true"] .lbl{color:#fff;font-weight:600}
 .meta{margin:0 0 14px;font-size:.82rem;color:#8aa3c0}
 .hbtn{background:#5bb0f0;color:#0c1420}
 .note{padding:0}
@@ -143,7 +148,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
     <p class="eyebrow">Projeto Industrial</p>
     <h1>Laboratórios Virtuais</h1>
     <p class="lead">Simuladores e projetos interativos para explorar engenharia, eletrônica, robótica, automação e processos.</p>
-    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <div class="tiles" id="tiles" role="group" aria-label="Filtrar por área"></div>
     <p class="meta" id="meta"></p>
     <button type="button" class="btn hbtn" id="surprise">Me surpreenda</button>
   </header>
@@ -351,6 +356,7 @@ function saveFavs(){ try { localStorage.setItem("lv_favs", JSON.stringify([...fa
 const $ = id => document.getElementById(id);
 
 function renderCats(){
+  if (typeof updateTiles === "function") updateTiles();
   const box = $("chips");
   box.innerHTML = "";
   const all = [{id:"all", name:"Todas"}, ...CATS];
@@ -513,7 +519,7 @@ $("surprise").addEventListener("click", () => {
   const pick = ITEMS[Math.floor(Math.random() * ITEMS.length)];
   state.cat = "all"; state.view = "all"; state.q = ""; $("q").value = "";
   order = [pick, ...shuffled(ITEMS.filter(i => i !== pick))];
-  renderTiles();
+  tileOrder = shuffled(tileOrder); renderTiles();
   renderCats(); renderGrid();
   const el = $("grid").querySelector('[data-n="' + pick[0] + '"]');
   if (el) {
@@ -525,7 +531,7 @@ $("surprise").addEventListener("click", () => {
 $("shuffle").addEventListener("click", () => { order = shuffled(ITEMS); renderGrid(); });
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
 
-// Capa: 5 ícones de categoria sorteados a cada abertura (e a cada "Me surpreenda").
+// Capa: ícones das 8 áreas, em ordem sorteada a cada abertura; tocar em um filtra a lista por aquela área.
 const ICONS = [
   '<path d="M24 6l15 8.5v19L24 42 9 33.5v-19z"/><path d="M9 14.5l15 8.5 15-8.5M24 23v19"/>',
   '<path d="M4 24h8l4-9 6 18 6-18 4 9h12"/>',
@@ -536,17 +542,34 @@ const ICONS = [
   '<path d="M10 6v36M38 6v36M10 16h8M30 16h8M18 10v12M30 10v12M10 34h10M28 34h10"/><circle cx="24" cy="34" r="4"/>',
   '<path d="M8 6v34h34"/><path d="M12 30C16 4 22 4 25 22c2 10 5 12 8 10s5-8 9-8"/>'
 ];
+const TILE_LBL = ["3D", "Eletrônica", "Mecânica", "Química", "Ciência", "Robótica", "Automação", "Controle"];
+let tileOrder = shuffled([0, 1, 2, 3, 4, 5, 6, 7]);
 function renderTiles(){
   const box = $("tiles");
   box.innerHTML = "";
-  shuffled([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 5).forEach(i => {
-    const t = document.createElement("div");
+  tileOrder.forEach(i => {
+    const id = "ABCDEFGH"[i];
+    const t = document.createElement("button");
+    t.type = "button";
     t.className = "tile2";
-    t.style.background = `hsl(${PH_HUE["ABCDEFGH"[i]]} 45% 24%)`;
-    t.style.color = `hsl(${PH_HUE["ABCDEFGH"[i]]} 80% 78%)`;
-    t.innerHTML = '<svg viewBox="0 0 48 48">' + ICONS[i] + "</svg>";
+    t.dataset.cat = id;
+    t.setAttribute("aria-label", "Mostrar só: " + CATS[i].name);
+    t.setAttribute("aria-pressed", String(state.cat === id));
+    t.innerHTML = '<span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true">' + ICONS[i] + '</svg></span><span class="lbl"></span>';
+    t.querySelector(".lbl").textContent = TILE_LBL[i];
+    const ico = t.querySelector(".ico");
+    ico.style.background = `hsl(${PH_HUE[id]} 45% 24%)`;
+    ico.style.color = `hsl(${PH_HUE[id]} 80% 78%)`;
+    t.addEventListener("click", () => {
+      state.cat = state.cat === id ? "all" : id;
+      renderCats(); renderGrid();
+      $("count").scrollIntoView({behavior: "smooth", block: "start"});
+    });
     box.appendChild(t);
   });
+}
+function updateTiles(){
+  document.querySelectorAll(".tile2").forEach(t => t.setAttribute("aria-pressed", String(state.cat === t.dataset.cat)));
 }
 $("meta").textContent = `${ITEMS.length} referências · ${CATS.length} categorias · dez/2026`;
 renderTiles();
