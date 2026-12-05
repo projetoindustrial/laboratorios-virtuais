@@ -53,7 +53,12 @@ header p{margin:0;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
 .card img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;background:var(--imgbg);display:block}
 .card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.num{font-size:.8rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.countrow .count{margin:0}
+.shuffle{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.shuffle:hover{border-color:var(--accent);color:var(--accent)}
+.card .top:empty{display:none}
+.card .top{justify-content:flex-end}
 .badge{font-size:.72rem;padding:3px 8px;border-radius:999px;background:var(--badge);color:var(--badge-text);white-space:nowrap}
 .card h2{font-size:1.05rem;margin:0}
 .card p{margin:0;font-size:.92rem;color:var(--muted);flex:1}
@@ -87,7 +92,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
     <div class="catgrid" id="catgrid"></div>
   </details>
 
-  <div class="count" id="count"></div>
+  <div class="countrow"><div class="count" id="count"></div><button type="button" class="shuffle" id="shuffle">🎲 Embaralhar</button></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
 
@@ -269,7 +274,6 @@ function card(item){
   }
   el.insertAdjacentHTML("beforeend", `
     <div class="top">
-      <span class="num">${String(n).padStart(2,"0")}</span>
       ${verified ? '<span class="badge">link lido</span>' : ""}
     </div>
     <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
@@ -281,14 +285,26 @@ function card(item){
   return el;
 }
 
+// Ordem aleatória: nova a cada abertura da página; o botão sorteia de novo.
+function shuffled(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+let order = shuffled(ITEMS);
+
 function renderGrid(){
-  const list = ITEMS.filter(matches);
+  const list = order.filter(matches);
   $("grid").innerHTML = "";
   list.forEach(i => $("grid").appendChild(card(i)));
   $("count").textContent = `${list.length} de ${ITEMS.length} referências`;
   $("empty").style.display = list.length ? "none" : "block";
 }
 
+$("shuffle").addEventListener("click", () => { order = shuffled(ITEMS); renderGrid(); });
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
 
 renderCats();
