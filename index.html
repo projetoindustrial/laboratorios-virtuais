@@ -121,6 +121,12 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 .fav[aria-pressed="true"]{color:#e0a100}
 .card.hl{outline:3px solid var(--accent);outline-offset:3px}
 .cbody .row .rr{display:flex;align-items:center;gap:4px}
+
+.hero{padding:18px 16px 16px;border:1px solid var(--border);border-radius:16px;margin-bottom:14px;background-color:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.hero[data-p="0"]{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px);background-size:28px 28px}
+.hero[data-p="1"]{background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.5px,transparent 1.6px);background-size:18px 18px}
+.hero[data-p="2"]{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,transparent) 0 2px,transparent 2px 16px)}
+.stat{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -147,7 +153,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
 
   <footer>
-    Laboratórios Virtuais · 50 referências · descrições em português. Verificação de links: 16 itens lidos diretamente em 05/12/2026. Miniaturas são a imagem ou o ícone que cada site declara; quando não há, o card mostra a inicial.
+    Laboratórios Virtuais · 50 referências · descrições em português. Miniaturas são a imagem ou o ícone que cada site declara; quando não há, o card mostra a inicial.
   </footer>
 </div>
 
@@ -282,7 +288,7 @@ function renderCats(){
   });
   const vb = $("views");
   vb.innerHTML = "";
-  [["all", "Todos"], ["saved", "Salvos (" + favs.size + ")"], ["verified", "Link lido"]].forEach(([id, label]) => {
+  [["all", "Todos"], ["saved", "Salvos (" + favs.size + ")"]].forEach(([id, label]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip";
@@ -293,7 +299,7 @@ function renderCats(){
   });
   const st = $("stats");
   if (!st.childElementCount) {
-    [[ITEMS.length, "referências"], [CATS.length, "categorias"], [ITEMS.filter(i => i[6]).length, "links lidos"]].forEach(([n, t]) => {
+    [[ITEMS.length, "referências"], [CATS.length, "categorias"], ["dez/2026", "atualizado"]].forEach(([n, t]) => {
       const d = document.createElement("div");
       d.className = "stat";
       d.innerHTML = "<b></b><span></span>";
@@ -331,7 +337,6 @@ function matchesCat(item){ return state.cat === "all" || item[2] === state.cat; 
 function matches(item){
   if (!matchesCat(item)) return false;
   if (state.view === "saved" && !favs.has(item[0])) return false;
-  if (state.view === "verified" && !item[6]) return false;
   if (!state.q) return true;
   return (item[1] + " " + item[4] + " " + item[5]).toLowerCase().includes(state.q);
 }
@@ -358,7 +363,7 @@ function bannerCard(item, catName){
   img.onerror = () => img.replaceWith(ph());
   el.appendChild(img);
   el.insertAdjacentHTML("beforeend", `
-    <div class="top">${verified ? '<span class="badge">link lido</span>' : ""}</div>
+    <div class="top"></div>
     <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
   el.querySelector(".top").appendChild(favBtn(item));
   el.dataset.n = String(n);
@@ -404,7 +409,7 @@ function card(item){
   const body = document.createElement("div");
   body.className = "cbody";
   body.innerHTML = `
-    <div class="row"><h2></h2><span class="rr">${verified ? '<span class="badge">link lido</span>' : ""}</span></div>
+    <div class="row"><h2></h2><span class="rr"></span></div>
     <div class="tags"></div><p></p><a target="_blank" rel="noopener noreferrer"></a>`;
   body.querySelector(".rr").appendChild(favBtn(item));
   el.dataset.n = String(n);
@@ -442,6 +447,7 @@ $("surprise").addEventListener("click", () => {
   const pick = ITEMS[Math.floor(Math.random() * ITEMS.length)];
   state.cat = "all"; state.view = "all"; state.q = ""; $("q").value = "";
   order = [pick, ...shuffled(ITEMS.filter(i => i !== pick))];
+  randomTheme();
   renderCats(); renderGrid();
   const el = $("grid").querySelector('[data-n="' + pick[0] + '"]');
   if (el) {
@@ -453,6 +459,19 @@ $("surprise").addEventListener("click", () => {
 $("shuffle").addEventListener("click", () => { order = shuffled(ITEMS); renderGrid(); });
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
 
+// Cor e padrão da capa mudam a cada abertura (e a cada "Me surpreenda").
+const HUES = [210, 160, 30, 280, 190, 340, 45, 120];
+const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+function randomTheme(){
+  const h = HUES[Math.floor(Math.random() * HUES.length)];
+  const root = document.documentElement;
+  const dark = root.dataset.theme === "dark" || (root.dataset.theme !== "light" && darkMQ.matches);
+  root.style.setProperty("--accent", dark ? `hsl(${h} 75% 66%)` : `hsl(${h} 65% 31%)`);
+  document.querySelector(".hero").dataset.p = String(Math.floor(Math.random() * 3));
+  randomTheme.h = h;
+}
+darkMQ.addEventListener("change", () => randomTheme.h !== undefined && (document.documentElement.style.setProperty("--accent", (document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && darkMQ.matches)) ? `hsl(${randomTheme.h} 75% 66%)` : `hsl(${randomTheme.h} 65% 31%)`)));
+randomTheme();
 renderCats();
 renderGrid();
 loadCovers();
