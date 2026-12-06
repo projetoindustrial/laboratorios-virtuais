@@ -185,14 +185,12 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <li><a href="https://everycircuit.com/" rel="noopener noreferrer">EveryCircuit</a>: Aplicação de simulação de circuitos com visualização animada do comportamento elétrico e edição de componentes.</li>
   <li><a href="https://www.circuitlab.com/" rel="noopener noreferrer">CircuitLab</a>: Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos.</li>
   </ul>
-  <h3>Mecânica e fenômenos físicos</h3><ul>
+  <h3>Mecânica e mecanismos</h3><ul>
   <li><a href="https://physion.net/" rel="noopener noreferrer">Physion</a>: Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante.</li>
   <li><a href="https://www.design-simulation.com/WM2DWeb/" rel="noopener noreferrer">Working Model 2D</a>: Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos.</li>
   <li><a href="https://motiongen.io/" rel="noopener noreferrer">MotionGen</a>: Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.</li>
   <li><a href="https://geargenerator.com/" rel="noopener noreferrer">Gear Generator</a>: Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.</li>
   <li><a href="https://507movements.com/" rel="noopener noreferrer">507 Mechanical Movements</a>: Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.</li>
-  <li><a href="https://paveldogreat.github.io/WebGL-Fluid-Simulation/" rel="noopener noreferrer">WebGL Fluid Simulation</a>: Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.</li>
-  <li><a href="https://demos.margoengine.com/" rel="noopener noreferrer">Margo Engine Demos</a>: Coleção de demonstrações técnicas associadas a fenômenos físicos e sistemas como calor, hidráulica e mecanismos.</li>
   </ul>
   <h3>Engenharia química e processos</h3><ul>
   <li><a href="https://learncheme.com/simulations/" rel="noopener noreferrer">LearnChemE</a>: Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.</li>
@@ -200,7 +198,9 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <li><a href="https://dwsim.org/" rel="noopener noreferrer">DWSIM</a>: Simulador de processos químicos e termodinâmica para modelar fluxogramas, equipamentos, correntes e propriedades de processos.</li>
   <li><a href="https://openmodelica.org/" rel="noopener noreferrer">OpenModelica</a>: Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle.</li>
   </ul>
-  <h3>Ciência e laboratórios virtuais</h3><ul>
+  <h3>Física e ciências</h3><ul>
+  <li><a href="https://paveldogreat.github.io/WebGL-Fluid-Simulation/" rel="noopener noreferrer">WebGL Fluid Simulation</a>: Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.</li>
+  <li><a href="https://demos.margoengine.com/" rel="noopener noreferrer">Margo Engine Demos</a>: Coleção de demonstrações técnicas associadas a fenômenos físicos e sistemas como calor, hidráulica e mecanismos.</li>
   <li><a href="https://phet.colorado.edu/pt/" rel="noopener noreferrer">PhET</a>: Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata.</li>
   <li><a href="https://ophysics.com/" rel="noopener noreferrer">oPhysics</a>: Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo.</li>
   <li><a href="https://www.walter-fendt.de/html5/phen/" rel="noopener noreferrer">Walter Fendt</a>: Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados.</li>
@@ -245,9 +245,9 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
 const CATS = [
   {id:"A", name:"Experiências 3D e engenharia industrial"},
   {id:"B", name:"Eletrônica e circuitos"},
-  {id:"C", name:"Mecânica e fenômenos físicos"},
+  {id:"C", name:"Mecânica e mecanismos"},
   {id:"D", name:"Engenharia química e processos"},
-  {id:"E", name:"Ciência e laboratórios virtuais"},
+  {id:"E", name:"Física e ciências"},
   {id:"F", name:"Robótica e simulação avançada"},
   {id:"G", name:"Automação, PLC e plantas virtuais"},
   {id:"H", name:"Controle de processos"}
@@ -279,8 +279,8 @@ const ITEMS = [
   [20,"MotionGen","C","https://motiongen.io/","Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.","Mecanismos · Cinemática · Projeto",false],
   [21,"Gear Generator","C","https://geargenerator.com/","Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.","Engrenagens · Transmissão · Mecânica",false],
   [22,"507 Mechanical Movements","C","https://507movements.com/","Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.","Mecanismos · Biblioteca visual",false],
-  [23,"WebGL Fluid Simulation","C","https://paveldogreat.github.io/WebGL-Fluid-Simulation/","Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.","Fluidos · WebGL · Visualização",false],
-  [24,"Margo Engine Demos","C","https://demos.margoengine.com/","Coleção de demonstrações técnicas associadas a fenômenos físicos e sistemas como calor, hidráulica e mecanismos.","Física · Hidráulica · Demonstrações",false],
+  [23,"WebGL Fluid Simulation","E","https://paveldogreat.github.io/WebGL-Fluid-Simulation/","Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.","Fluidos · WebGL · Visualização",false],
+  [24,"Margo Engine Demos","E","https://demos.margoengine.com/","Coleção de demonstrações técnicas associadas a fenômenos físicos e sistemas como calor, hidráulica e mecanismos.","Física · Hidráulica · Demonstrações",false],
 
   [25,"LearnChemE","D","https://learncheme.com/simulations/","Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.","Engenharia química · Processos · Educação",true],
   [26,"CHOUPO","D","https://www.choupo.org/","Ferramentas e simulações de processos químicos e operações unitárias, incluindo destilação, reatores e balanços de massa e energia.","Engenharia química · Operações unitárias",true],
@@ -544,7 +544,7 @@ const ICONS = [
   '<path d="M10 6v36M38 6v36M10 16h8M30 16h8M18 10v12M30 10v12M10 34h10M28 34h10"/><circle cx="24" cy="34" r="4"/>',
   '<path d="M8 6v34h34"/><path d="M12 30C16 4 22 4 25 22c2 10 5 12 8 10s5-8 9-8"/>'
 ];
-const TILE_LBL = ["3D", "Eletrônica", "Mecânica", "Química", "Ciência", "Robótica", "Automação", "Controle"];
+const TILE_LBL = ["3D", "Eletrônica", "Mecânica", "Química", "Física", "Robótica", "Automação", "Controle"];
 let tileOrder = shuffled([0, 1, 2, 3, 4, 5, 6, 7]);
 function renderTiles(){
   const box = $("tiles");

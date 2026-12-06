@@ -24,9 +24,9 @@ Faz parte do Projeto Industrial. Projeto irmão: [Bancada Industrial](https://pr
 |----|------|
 | A | Experiências 3D e engenharia industrial |
 | B | Eletrônica e circuitos |
-| C | Mecânica e fenômenos físicos |
+| C | Mecânica e mecanismos |
 | D | Engenharia química e processos |
-| E | Ciência e laboratórios virtuais |
+| E | Física e ciências |
 | F | Robótica e simulação avançada |
 | G | Automação, PLC e plantas virtuais |
 | H | Controle de processos |
