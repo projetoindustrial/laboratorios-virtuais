@@ -1,5 +1,7 @@
 # Laboratórios Virtuais
 
+> **Aviso:** as pendências deste projeto agora são mantidas no repositório central `projetoindustrial/backlog` (privado), no arquivo `projetos/laboratorios-virtuais.md`. Atualize lá, não aqui.
+
 Catálogo de **50 referências de simulação e laboratórios virtuais** em engenharia, eletrônica, robótica, automação, processos e controle. Feito para consulta no celular.
 
 **Site:** https://projetoindustrial.github.io/laboratorios-virtuais/
