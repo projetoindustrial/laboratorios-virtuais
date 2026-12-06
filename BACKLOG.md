@@ -1,5 +1,7 @@
 # Backlog
 
+> **Aviso:** as pendências deste projeto agora são mantidas no repositório central `projetoindustrial/backlog` (privado), no arquivo `projetos/laboratorios-virtuais.md`. Atualize lá, não aqui. Este arquivo ficou como cópia de 06/12/2026.
+
 Pendências do Laboratórios Virtuais e das ligações com os projetos irmãos. Registrado em 06/12/2026. Marque `[x]` ao concluir e anote a data.
 
 Regra do catálogo: **fica em 50 itens**. Para entrar um, sai outro, pelo mesmo critério: simulador que a pessoa explora com interface direta, leve, pensado para celular. Fica de fora o que for motor ou biblioteca sem interface, instalação pesada ou descrição vaga.
