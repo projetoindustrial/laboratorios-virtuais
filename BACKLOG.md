@@ -30,14 +30,13 @@ Regra do catálogo: **fica em 50 itens**. Para entrar um, sai outro, pelo mesmo 
 
 ## Na Bancada Industrial (outro repositório)
 
-A recomendação completa está em `RECOMENDACAO_REFORMULACAO_UMI.md`, entregue na conversa de 06/12/2026. Resumo:
+A recomendação completa está em `RECOMENDACAO_REFORMULACAO_UMI.md`, entregue na conversa de 06/12/2026. Os pedidos de mudança abaixo estão abertos e esperam aprovação, na ordem #13, #14, #15 e #16 (cada um parte do anterior).
 
-- [ ] Reduzir o cabeçalho fixo no celular.
-- [ ] Trocar o jargão ("candidatas a rodar sozinhas") por rótulos diretos, com um número por vez.
-- [ ] Lista como visão padrão, com uma linha de descrição por item.
-- [ ] Separar "referência citada" de "ferramenta" (103 de 569 itens começam com "Citado na matriz de linguagens").
-- [ ] Esconder por padrão as fichas incompletas (7 "Não identificado", 14 "Sem eixo").
-- [ ] Atalho "Aprender com simuladores" apontando para este site.
+- [ ] **PR #13:** link para este site no bloco "Veja também".
+- [ ] **PR #14:** bloco "O que é a Bancada Industrial?", rótulos diretos ("Funcionam sozinhas") e filtros fora do cabeçalho fixo.
+- [ ] **PR #15:** lista com descrição como vista padrão e referências citadas separadas das ferramentas.
+- [ ] **PR #16:** fichas incompletas fora das contagens e atalhos "Achar uma norma" e "Aprender com simuladores".
+- [ ] Regenerar `data.json`, as páginas de `catalogo/` e o README com as novas contagens (os PRs mexem só no app).
 - [ ] Levar o "Me surpreenda" para a Bancada. Adiado de propósito: é um app com cache próprio e muito mais dados.
 
 ## Concluído
