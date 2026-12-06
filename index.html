@@ -73,6 +73,7 @@ header p{margin:0;color:var(--muted)}
 .shuffle:hover{border-color:var(--accent);color:var(--accent)}
 .card .top:empty{display:none}
 .card .top{justify-content:flex-end}
+.badge.app{background:transparent;border:1px solid var(--border);color:var(--muted)}
 .badge{font-size:.72rem;padding:3px 8px;border-radius:999px;background:var(--badge);color:var(--badge-text);white-space:nowrap}
 .card h2{font-size:1.05rem;margin:0}
 .card p{margin:0;font-size:.92rem;color:var(--muted);flex:1}
@@ -153,7 +154,7 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
     <button type="button" class="btn hbtn" id="surprise">Me surpreenda</button>
   </header>
 
-  <details class="note"><summary>Como ler este catálogo</summary><p>Cada item traz o link oficial e um resumo. Os links são referências para exploração. Nem todos foram testados em todas as funções, versões ou regiões. Alguns exigem cadastro, plano pago ou instalação. Para uso em engenharia, valide modelos e resultados com documentação técnica e profissionais habilitados. Simuladores didáticos não substituem ferramentas validadas.</p></details>
+  <details class="note"><summary>Como ler este catálogo</summary><p>Cada item traz o link oficial e um resumo. Os links são referências para exploração. Nem todos foram testados em todas as funções, versões ou regiões. Alguns exigem cadastro, plano pago ou instalação. O selo "No navegador", "Instalar" ou "Precisa de MATLAB" mostra como cada um roda; itens sem selo ainda não tiveram isso confirmado. Para uso em engenharia, valide modelos e resultados com documentação técnica e profissionais habilitados. Simuladores didáticos não substituem ferramentas validadas.</p></details>
 
   <input id="q" class="search" type="search" placeholder="Buscar por nome, tema ou descrição…" aria-label="Buscar">
 
@@ -166,69 +167,69 @@ footer{margin-top:36px;font-size:.85rem;color:var(--muted);border-top:1px solid 
   <noscript><h2>Referências por categoria</h2>
   <h3>Experiências 3D e engenharia industrial</h3><ul>
   <li><a href="https://www.things-workshop.com/" rel="noopener noreferrer">Things Workshop</a>: Modelos mecânicos e mecanismos em 3D, com explicações educativas sobre motores, engrenagens, robôs e objetos técnicos.</li>
-  <li><a href="https://robotics-lab-app.vercel.app/#uno" rel="noopener noreferrer">Robotics Lab</a>: Laboratório didático para explorar placas como Arduino em 3D, consultar pinagem e conhecer componentes eletrônicos e robóticos.</li>
+  <li><a href="https://robotics-lab-app.vercel.app/#uno" rel="noopener noreferrer">Robotics Lab</a>: Laboratório didático para explorar placas como Arduino em 3D, consultar pinagem e conhecer componentes eletrônicos e robóticos. (no navegador)</li>
   <li><a href="https://benchtwin.com/" rel="noopener noreferrer">BenchTwin</a>: Bancada virtual para montar circuitos e robôs, conectar componentes, programar microcontroladores e explorar ferramentas CAD e modelos 3D.</li>
-  <li><a href="https://www.beeboxstudios.com/interactive-demo" rel="noopener noreferrer">Beebox Studios – Interactive Demo</a>: Demonstrações de gêmeos digitais de equipamentos industriais: girar máquinas, visualizar cortes e explorar conjuntos e componentes.</li>
+  <li><a href="https://www.beeboxstudios.com/interactive-demo" rel="noopener noreferrer">Beebox Studios – Interactive Demo</a>: Demonstrações de gêmeos digitais de equipamentos industriais: girar máquinas, visualizar cortes e explorar conjuntos e componentes. (no navegador)</li>
   <li><a href="https://prototwin.com/" rel="noopener noreferrer">ProtoTwin</a>: Ambiente de simulação física para máquinas e sistemas automatizados, com foco em comportamento mecânico e validação virtual.</li>
   </ul>
   <h3>Eletrônica e circuitos</h3><ul>
-  <li><a href="https://wokwi.com/" rel="noopener noreferrer">Wokwi</a>: Simulador online de Arduino, ESP32 e Raspberry Pi Pico. Permite montar circuitos, escrever código e observar componentes funcionando.</li>
-  <li><a href="https://www.tinkercad.com/circuits" rel="noopener noreferrer">Tinkercad Circuits</a>: Simulador visual de circuitos eletrônicos e Arduino, com protoboard, componentes e instrumentos virtuais. Útil para aprendizagem e prototipagem.</li>
-  <li><a href="https://falstad.com/circuit/" rel="noopener noreferrer">Falstad Circuit Simulator</a>: Simulador de circuitos com animação do fluxo de corrente. Permite visualizar tensões, correntes e comportamento dos componentes.</li>
-  <li><a href="https://mokxi.com/" rel="noopener noreferrer">Mokxi</a>: Simulador de Arduino, ESP32, Pico e STM32 no navegador: monta-se o circuito na protoboard, escreve-se o código e executa-se a simulação. Possui versão gratuita e recursos pagos.</li>
+  <li><a href="https://wokwi.com/" rel="noopener noreferrer">Wokwi</a>: Simulador online de Arduino, ESP32 e Raspberry Pi Pico. Permite montar circuitos, escrever código e observar componentes funcionando. (no navegador)</li>
+  <li><a href="https://www.tinkercad.com/circuits" rel="noopener noreferrer">Tinkercad Circuits</a>: Simulador visual de circuitos eletrônicos e Arduino, com protoboard, componentes e instrumentos virtuais. Útil para aprendizagem e prototipagem. (no navegador)</li>
+  <li><a href="https://falstad.com/circuit/" rel="noopener noreferrer">Falstad Circuit Simulator</a>: Simulador de circuitos com animação do fluxo de corrente. Permite visualizar tensões, correntes e comportamento dos componentes. (no navegador)</li>
+  <li><a href="https://mokxi.com/" rel="noopener noreferrer">Mokxi</a>: Simulador de Arduino, ESP32, Pico e STM32 no navegador: monta-se o circuito na protoboard, escreve-se o código e executa-se a simulação. Possui versão gratuita e recursos pagos. (no navegador)</li>
   <li><a href="https://velxio.dev/pt-br/electronics-simulator/" rel="noopener noreferrer">Velxio – Electronics Simulator</a>: Simulador de eletrônica que combina montagem de circuitos, programação de placas e testes de firmware em ambiente virtual.</li>
-  <li><a href="https://physbox.io/" rel="noopener noreferrer">PhysBox</a>: Plataforma de simulação no navegador que reúne eletrônica SPICE, análise de circuitos, PCB, CAD e simulação mecânica.</li>
+  <li><a href="https://physbox.io/" rel="noopener noreferrer">PhysBox</a>: Plataforma de simulação no navegador que reúne eletrônica SPICE, análise de circuitos, PCB, CAD e simulação mecânica. (no navegador)</li>
   <li><a href="https://lab.electrubit.com/" rel="noopener noreferrer">Electrubit Lab</a>: Ambiente de laboratório eletrônico para explorar circuitos analógicos e digitais e atividades de aprendizagem.</li>
   <li><a href="https://everycircuit.com/" rel="noopener noreferrer">EveryCircuit</a>: Aplicação de simulação de circuitos com visualização animada do comportamento elétrico e edição de componentes.</li>
-  <li><a href="https://www.circuitlab.com/" rel="noopener noreferrer">CircuitLab</a>: Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos.</li>
+  <li><a href="https://www.circuitlab.com/" rel="noopener noreferrer">CircuitLab</a>: Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos. (no navegador)</li>
   </ul>
   <h3>Mecânica e mecanismos</h3><ul>
-  <li><a href="https://physion.net/" rel="noopener noreferrer">Physion</a>: Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante.</li>
-  <li><a href="https://www.design-simulation.com/WM2DWeb/" rel="noopener noreferrer">Working Model 2D</a>: Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos.</li>
-  <li><a href="https://motiongen.io/" rel="noopener noreferrer">MotionGen</a>: Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.</li>
-  <li><a href="https://geargenerator.com/" rel="noopener noreferrer">Gear Generator</a>: Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.</li>
-  <li><a href="https://507movements.com/" rel="noopener noreferrer">507 Mechanical Movements</a>: Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.</li>
+  <li><a href="https://physion.net/" rel="noopener noreferrer">Physion</a>: Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante. (no navegador)</li>
+  <li><a href="https://www.design-simulation.com/WM2DWeb/" rel="noopener noreferrer">Working Model 2D</a>: Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos. (no navegador)</li>
+  <li><a href="https://motiongen.io/" rel="noopener noreferrer">MotionGen</a>: Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos. (no navegador)</li>
+  <li><a href="https://geargenerator.com/" rel="noopener noreferrer">Gear Generator</a>: Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas. (no navegador)</li>
+  <li><a href="https://507movements.com/" rel="noopener noreferrer">507 Mechanical Movements</a>: Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento. (no navegador)</li>
   </ul>
   <h3>Engenharia química e processos</h3><ul>
-  <li><a href="https://www.industrialpenicillinsimulation.com/" rel="noopener noreferrer">IndPenSim</a>: Simulador de uma fermentação industrial de penicilina em batelada alimentada (100 m³), com falhas, perturbações e Raman simulado. Aplicativo para baixar (MATLAB), usado como benchmark de controle.</li>
+  <li><a href="https://www.industrialpenicillinsimulation.com/" rel="noopener noreferrer">IndPenSim</a>: Simulador de uma fermentação industrial de penicilina em batelada alimentada (100 m³), com falhas, perturbações e Raman simulado. Aplicativo para baixar (MATLAB), usado como benchmark de controle. (instalar)</li>
   <li><a href="https://learncheme.com/simulations/" rel="noopener noreferrer">LearnChemE</a>: Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.</li>
   <li><a href="https://www.choupo.org/" rel="noopener noreferrer">CHOUPO</a>: Ferramentas e simulações de processos químicos e operações unitárias, incluindo destilação, reatores e balanços de massa e energia.</li>
-  <li><a href="https://www.emsoworld.com/" rel="noopener noreferrer">EMSO</a>: Simulador de fluxogramas de processos químicos com modelagem por equações e extensões em C/C++/Fortran, apresentado como alternativa ao DWSIM.</li>
-  <li><a href="https://openmodelica.org/" rel="noopener noreferrer">OpenModelica</a>: Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle.</li>
-  <li><a href="https://github.com/DyssolTEC/Dyssol-open" rel="noopener noreferrer">Dyssol-open</a>: Simulador de código aberto para fluxogramas de processos com sólidos e simulação dinâmica.</li>
-  <li><a href="https://es.mathworks.com/matlabcentral/fileexchange/76917-reactorapp-toolbox" rel="noopener noreferrer">ReactorApp</a>: Toolbox em MATLAB para simular e otimizar reatores químicos.</li>
+  <li><a href="https://www.emsoworld.com/" rel="noopener noreferrer">EMSO</a>: Simulador de fluxogramas de processos químicos com modelagem por equações e extensões em C/C++/Fortran, apresentado como alternativa ao DWSIM. (instalar)</li>
+  <li><a href="https://openmodelica.org/" rel="noopener noreferrer">OpenModelica</a>: Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle. (instalar)</li>
+  <li><a href="https://github.com/DyssolTEC/Dyssol-open" rel="noopener noreferrer">Dyssol-open</a>: Simulador de código aberto para fluxogramas de processos com sólidos e simulação dinâmica. (instalar)</li>
+  <li><a href="https://es.mathworks.com/matlabcentral/fileexchange/76917-reactorapp-toolbox" rel="noopener noreferrer">ReactorApp</a>: Toolbox em MATLAB para simular e otimizar reatores químicos. (precisa de MATLAB)</li>
   </ul>
   <h3>Física e ciências</h3><ul>
-  <li><a href="https://ftir.rastonlab.org/" rel="noopener noreferrer">Virtual FTIR Spectrometer (FTIR-SIS)</a>: Simulador web de um espectrômetro FTIR em fase gasosa, com interface de medição e visualização de espectros, criado para aulas práticas sem o equipamento.</li>
-  <li><a href="https://github.com/tschoonj/xmimsim" rel="noopener noreferrer">XMI-MSIM</a>: Simulador Monte Carlo da resposta de espectrômetros de raios X por energia dispersiva (EDXRF), com interface gráfica.</li>
-  <li><a href="https://paveldogreat.github.io/WebGL-Fluid-Simulation/" rel="noopener noreferrer">WebGL Fluid Simulation</a>: Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.</li>
-  <li><a href="https://github.com/nmerovingian/FreeSim" rel="noopener noreferrer">FreeSim</a>: Simulador de reações eletroquímicas e voltametria, com modelos cinéticos como Butler-Volmer e Marcus-Hush.</li>
-  <li><a href="https://phet.colorado.edu/pt/" rel="noopener noreferrer">PhET</a>: Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata.</li>
-  <li><a href="https://ophysics.com/" rel="noopener noreferrer">oPhysics</a>: Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo.</li>
-  <li><a href="https://www.walter-fendt.de/html5/phen/" rel="noopener noreferrer">Walter Fendt</a>: Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados.</li>
-  <li><a href="https://ir.cheminfo.org/" rel="noopener noreferrer">ir.cheminfo.org (Making Molecules Vibrate)</a>: Laboratório virtual de espectroscopia no infravermelho que roda no navegador: a pessoa desenha uma molécula, vê o espectro IR calculado e animações das vibrações ligadas a cada pico.</li>
-  <li><a href="https://github.com/aldanads/Kinetix" rel="noopener noreferrer">Kinetix</a>: Simulador Monte Carlo cinético em Python para deposição de filmes finos, recozimento e memristores.</li>
+  <li><a href="https://ftir.rastonlab.org/" rel="noopener noreferrer">Virtual FTIR Spectrometer (FTIR-SIS)</a>: Simulador web de um espectrômetro FTIR em fase gasosa, com interface de medição e visualização de espectros, criado para aulas práticas sem o equipamento. (no navegador)</li>
+  <li><a href="https://github.com/tschoonj/xmimsim" rel="noopener noreferrer">XMI-MSIM</a>: Simulador Monte Carlo da resposta de espectrômetros de raios X por energia dispersiva (EDXRF), com interface gráfica. (instalar)</li>
+  <li><a href="https://paveldogreat.github.io/WebGL-Fluid-Simulation/" rel="noopener noreferrer">WebGL Fluid Simulation</a>: Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura. (no navegador)</li>
+  <li><a href="https://github.com/nmerovingian/FreeSim" rel="noopener noreferrer">FreeSim</a>: Simulador de reações eletroquímicas e voltametria, com modelos cinéticos como Butler-Volmer e Marcus-Hush. (instalar)</li>
+  <li><a href="https://phet.colorado.edu/pt/" rel="noopener noreferrer">PhET</a>: Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata. (no navegador)</li>
+  <li><a href="https://ophysics.com/" rel="noopener noreferrer">oPhysics</a>: Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo. (no navegador)</li>
+  <li><a href="https://www.walter-fendt.de/html5/phen/" rel="noopener noreferrer">Walter Fendt</a>: Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados. (no navegador)</li>
+  <li><a href="https://ir.cheminfo.org/" rel="noopener noreferrer">ir.cheminfo.org (Making Molecules Vibrate)</a>: Laboratório virtual de espectroscopia no infravermelho que roda no navegador: a pessoa desenha uma molécula, vê o espectro IR calculado e animações das vibrações ligadas a cada pico. (no navegador)</li>
+  <li><a href="https://github.com/aldanads/Kinetix" rel="noopener noreferrer">Kinetix</a>: Simulador Monte Carlo cinético em Python para deposição de filmes finos, recozimento e memristores. (instalar)</li>
   </ul>
   <h3>Robótica e simulação avançada</h3><ul>
-  <li><a href="https://cyberbotics.com/" rel="noopener noreferrer">Webots</a>: Simulador robótico 3D com robôs, sensores, atuadores e ambientes físicos. Permite programar comportamentos e testar algoritmos de navegação e controle.</li>
-  <li><a href="https://www.coppeliarobotics.com/" rel="noopener noreferrer">CoppeliaSim</a>: Ambiente de simulação de robôs e automação com sensores, atuadores, manipuladores, scripts e cenas virtuais.</li>
-  <li><a href="https://robodk.com/" rel="noopener noreferrer">RoboDK</a>: Software para programação offline e simulação de robôs industriais, com bibliotecas de braços robóticos e células de trabalho.</li>
+  <li><a href="https://cyberbotics.com/" rel="noopener noreferrer">Webots</a>: Simulador robótico 3D com robôs, sensores, atuadores e ambientes físicos. Permite programar comportamentos e testar algoritmos de navegação e controle. (instalar)</li>
+  <li><a href="https://www.coppeliarobotics.com/" rel="noopener noreferrer">CoppeliaSim</a>: Ambiente de simulação de robôs e automação com sensores, atuadores, manipuladores, scripts e cenas virtuais. (instalar)</li>
+  <li><a href="https://robodk.com/" rel="noopener noreferrer">RoboDK</a>: Software para programação offline e simulação de robôs industriais, com bibliotecas de braços robóticos e células de trabalho. (instalar)</li>
   </ul>
   <h3>Automação, PLC e plantas virtuais</h3><ul>
-  <li><a href="https://autryx.online/" rel="noopener noreferrer">AUTRYX</a>: Laboratório de simulação industrial online: circuitos elétricos, PLC em Ladder multimarca, processos 3D, HMI e aulas virtuais. Roda no navegador.</li>
+  <li><a href="https://autryx.online/" rel="noopener noreferrer">AUTRYX</a>: Laboratório de simulação industrial online: circuitos elétricos, PLC em Ladder multimarca, processos 3D, HMI e aulas virtuais. Roda no navegador. (no navegador)</li>
   <li><a href="https://profsims.com/" rel="noopener noreferrer">ProfSims</a>: Coleção de simuladores de engenharia que abrange vibrações, estática, química, termodinâmica e circuitos elétricos.</li>
   <li><a href="https://livesimulators.com/" rel="noopener noreferrer">LiveSimulators</a>: Laboratório multidisciplinar de simulações de engenharia elétrica, mecânica, química, instrumentação e outras áreas.</li>
   <li><a href="https://www.sim-assist.com/" rel="noopener noreferrer">Sim Assist</a>: Ferramenta de simulação de automação que combina cenários 3D e programação de PLC em Structured Text, Ladder e Function Block Diagram.</li>
-  <li><a href="https://plcgym.com/online-plc-simulator" rel="noopener noreferrer">PLC Gym</a>: Simulador de PLC com exemplos de máquinas e processos, como bombas, tanques e linhas de envase, para observar a resposta à lógica de controle.</li>
+  <li><a href="https://plcgym.com/online-plc-simulator" rel="noopener noreferrer">PLC Gym</a>: Simulador de PLC com exemplos de máquinas e processos, como bombas, tanques e linhas de envase, para observar a resposta à lógica de controle. (no navegador)</li>
   <li><a href="https://www.leviuxe.com/en/plc-simulator/" rel="noopener noreferrer">Leviuxe PLC Simulator</a>: Ambiente de programação e simulação de PLC com Ladder e SCL, painel elétrico e cenários 3D com sensores, cilindros e transportadores.</li>
   <li><a href="https://studomate.com/en" rel="noopener noreferrer">Studomate</a>: Ferramenta de automação com recursos de GRAFCET, Ladder, HMI animada e cenas 3D para estudar sequências e sistemas de controle.</li>
-  <li><a href="https://virtual-lab.in/" rel="noopener noreferrer">Virtual Lab</a>: Laboratório virtual de engenharia com experimentos de transferência de calor e parâmetros ajustáveis, como vazão, temperatura e materiais.</li>
+  <li><a href="https://virtual-lab.in/" rel="noopener noreferrer">Virtual Lab</a>: Laboratório virtual de engenharia com experimentos de transferência de calor e parâmetros ajustáveis, como vazão, temperatura e materiais. (no navegador)</li>
   </ul>
   <h3>Controle de processos</h3><ul>
-  <li><a href="https://www.scilab.org/" rel="noopener noreferrer">Scilab / Xcos</a>: Ambiente de cálculo numérico com o Xcos, que simula sistemas dinâmicos por diagramas de blocos, usado em controle e processos.</li>
-  <li><a href="https://github.com/ElsevierSoftwareX/SOFTX-D-24-00664" rel="noopener noreferrer">COSTEP: Tennessee Eastman em Simulink</a>: Modelo completo e aberto, em Simulink, do processo Tennessee Eastman, benchmark clássico para estudar controle de processos.</li>
+  <li><a href="https://www.scilab.org/" rel="noopener noreferrer">Scilab / Xcos</a>: Ambiente de cálculo numérico com o Xcos, que simula sistemas dinâmicos por diagramas de blocos, usado em controle e processos. (instalar)</li>
+  <li><a href="https://github.com/ElsevierSoftwareX/SOFTX-D-24-00664" rel="noopener noreferrer">COSTEP: Tennessee Eastman em Simulink</a>: Modelo completo e aberto, em Simulink, do processo Tennessee Eastman, benchmark clássico para estudar controle de processos. (precisa de MATLAB)</li>
   <li><a href="https://dashcaf.com/" rel="noopener noreferrer">Dashcaf</a>: Simulador de sistemas dinâmicos por diagramas de blocos, com modelos de motores, transportadores, bombas, trocadores de calor e malhas PID.</li>
-  <li><a href="https://control.terrypacker.com/" rel="noopener noreferrer">Control Playground</a>: Laboratório de controle de processos com controladores PID, modelos dinâmicos, ruído, atraso e gráficos de resposta.</li>
+  <li><a href="https://control.terrypacker.com/" rel="noopener noreferrer">Control Playground</a>: Laboratório de controle de processos com controladores PID, modelos dinâmicos, ruído, atraso e gráficos de resposta. (no navegador)</li>
   </ul>
   </noscript>
   <!-- lv:noscript:fim -->
@@ -255,63 +256,63 @@ const CATS = [
 
 // [número, nome, categoria, url, descrição, temas, link lido]
 const ITEMS = [
-  [1,"Things Workshop","A","https://www.things-workshop.com/","Modelos mecânicos e mecanismos em 3D, com explicações educativas sobre motores, engrenagens, robôs e objetos técnicos.","Engenharia mecânica · Modelos 3D · Educação",true],
-  [2,"Robotics Lab","A","https://robotics-lab-app.vercel.app/#uno","Laboratório didático para explorar placas como Arduino em 3D, consultar pinagem e conhecer componentes eletrônicos e robóticos.","Robótica · Eletrônica · Placas 3D",false],
-  [3,"BenchTwin","A","https://benchtwin.com/","Bancada virtual para montar circuitos e robôs, conectar componentes, programar microcontroladores e explorar ferramentas CAD e modelos 3D.","Eletrônica · CAD · Robótica · Simulação",false],
-  [4,"Beebox Studios – Interactive Demo","A","https://www.beeboxstudios.com/interactive-demo","Demonstrações de gêmeos digitais de equipamentos industriais: girar máquinas, visualizar cortes e explorar conjuntos e componentes.","Digital twin · Equipamentos · WebGL",true],
-  [5, "Virtual FTIR Spectrometer (FTIR-SIS)", "E", "https://ftir.rastonlab.org/", "Simulador web de um espectrômetro FTIR em fase gasosa, com interface de medição e visualização de espectros, criado para aulas práticas sem o equipamento.", "Espectroscopia · FTIR · Instrumentação", false],
-  [6, "IndPenSim", "D", "https://www.industrialpenicillinsimulation.com/", "Simulador de uma fermentação industrial de penicilina em batelada alimentada (100 m³), com falhas, perturbações e Raman simulado. Aplicativo para baixar (MATLAB), usado como benchmark de controle.", "Fermentação · Biorreator · Controle", false],
-  [7,"ProtoTwin","A","https://prototwin.com/","Ambiente de simulação física para máquinas e sistemas automatizados, com foco em comportamento mecânico e validação virtual.","Simulação · Máquinas · Automação",false],
+  [1, "Things Workshop", "A", "https://www.things-workshop.com/", "Modelos mecânicos e mecanismos em 3D, com explicações educativas sobre motores, engrenagens, robôs e objetos técnicos.", "Engenharia mecânica · Modelos 3D · Educação", true, null],
+  [2, "Robotics Lab", "A", "https://robotics-lab-app.vercel.app/#uno", "Laboratório didático para explorar placas como Arduino em 3D, consultar pinagem e conhecer componentes eletrônicos e robóticos.", "Robótica · Eletrônica · Placas 3D", false, "web"],
+  [3, "BenchTwin", "A", "https://benchtwin.com/", "Bancada virtual para montar circuitos e robôs, conectar componentes, programar microcontroladores e explorar ferramentas CAD e modelos 3D.", "Eletrônica · CAD · Robótica · Simulação", false, null],
+  [4, "Beebox Studios – Interactive Demo", "A", "https://www.beeboxstudios.com/interactive-demo", "Demonstrações de gêmeos digitais de equipamentos industriais: girar máquinas, visualizar cortes e explorar conjuntos e componentes.", "Digital twin · Equipamentos · WebGL", true, "web"],
+  [5, "Virtual FTIR Spectrometer (FTIR-SIS)", "E", "https://ftir.rastonlab.org/", "Simulador web de um espectrômetro FTIR em fase gasosa, com interface de medição e visualização de espectros, criado para aulas práticas sem o equipamento.", "Espectroscopia · FTIR · Instrumentação", false, "web"],
+  [6, "IndPenSim", "D", "https://www.industrialpenicillinsimulation.com/", "Simulador de uma fermentação industrial de penicilina em batelada alimentada (100 m³), com falhas, perturbações e Raman simulado. Aplicativo para baixar (MATLAB), usado como benchmark de controle.", "Fermentação · Biorreator · Controle", false, "app"],
+  [7, "ProtoTwin", "A", "https://prototwin.com/", "Ambiente de simulação física para máquinas e sistemas automatizados, com foco em comportamento mecânico e validação virtual.", "Simulação · Máquinas · Automação", false, null],
 
-  [8,"Wokwi","B","https://wokwi.com/","Simulador online de Arduino, ESP32 e Raspberry Pi Pico. Permite montar circuitos, escrever código e observar componentes funcionando.","Microcontroladores · IoT · Eletrônica",true],
-  [9,"Tinkercad Circuits","B","https://www.tinkercad.com/circuits","Simulador visual de circuitos eletrônicos e Arduino, com protoboard, componentes e instrumentos virtuais. Útil para aprendizagem e prototipagem.","Eletrônica · Arduino · Educação",true],
-  [10,"Falstad Circuit Simulator","B","https://falstad.com/circuit/","Simulador de circuitos com animação do fluxo de corrente. Permite visualizar tensões, correntes e comportamento dos componentes.","Circuitos · Eletricidade · Simulação",false],
-  [11,"Mokxi","B","https://mokxi.com/","Simulador de Arduino, ESP32, Pico e STM32 no navegador: monta-se o circuito na protoboard, escreve-se o código e executa-se a simulação. Possui versão gratuita e recursos pagos.","Microcontroladores · Eletrônica · Firmware",true],
-  [12,"Velxio – Electronics Simulator","B","https://velxio.dev/pt-br/electronics-simulator/","Simulador de eletrônica que combina montagem de circuitos, programação de placas e testes de firmware em ambiente virtual.","Eletrônica · Firmware · Circuitos",true],
-  [13,"PhysBox","B","https://physbox.io/","Plataforma de simulação no navegador que reúne eletrônica SPICE, análise de circuitos, PCB, CAD e simulação mecânica.","SPICE · CAD · Eletrônica",true],
-  [14,"Electrubit Lab","B","https://lab.electrubit.com/","Ambiente de laboratório eletrônico para explorar circuitos analógicos e digitais e atividades de aprendizagem.","Eletrônica · Analógico · Digital",false],
-  [15, "XMI-MSIM", "E", "https://github.com/tschoonj/xmimsim", "Simulador Monte Carlo da resposta de espectrômetros de raios X por energia dispersiva (EDXRF), com interface gráfica.", "Raios X · Monte Carlo · Espectroscopia", false],
-  [16,"EveryCircuit","B","https://everycircuit.com/","Aplicação de simulação de circuitos com visualização animada do comportamento elétrico e edição de componentes.","Circuitos · Simulação · Educação",false],
-  [17,"CircuitLab","B","https://www.circuitlab.com/","Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos.","Circuitos · Análise elétrica",false],
+  [8, "Wokwi", "B", "https://wokwi.com/", "Simulador online de Arduino, ESP32 e Raspberry Pi Pico. Permite montar circuitos, escrever código e observar componentes funcionando.", "Microcontroladores · IoT · Eletrônica", true, "web"],
+  [9, "Tinkercad Circuits", "B", "https://www.tinkercad.com/circuits", "Simulador visual de circuitos eletrônicos e Arduino, com protoboard, componentes e instrumentos virtuais. Útil para aprendizagem e prototipagem.", "Eletrônica · Arduino · Educação", true, "web"],
+  [10, "Falstad Circuit Simulator", "B", "https://falstad.com/circuit/", "Simulador de circuitos com animação do fluxo de corrente. Permite visualizar tensões, correntes e comportamento dos componentes.", "Circuitos · Eletricidade · Simulação", false, "web"],
+  [11, "Mokxi", "B", "https://mokxi.com/", "Simulador de Arduino, ESP32, Pico e STM32 no navegador: monta-se o circuito na protoboard, escreve-se o código e executa-se a simulação. Possui versão gratuita e recursos pagos.", "Microcontroladores · Eletrônica · Firmware", true, "web"],
+  [12, "Velxio – Electronics Simulator", "B", "https://velxio.dev/pt-br/electronics-simulator/", "Simulador de eletrônica que combina montagem de circuitos, programação de placas e testes de firmware em ambiente virtual.", "Eletrônica · Firmware · Circuitos", true, null],
+  [13, "PhysBox", "B", "https://physbox.io/", "Plataforma de simulação no navegador que reúne eletrônica SPICE, análise de circuitos, PCB, CAD e simulação mecânica.", "SPICE · CAD · Eletrônica", true, "web"],
+  [14, "Electrubit Lab", "B", "https://lab.electrubit.com/", "Ambiente de laboratório eletrônico para explorar circuitos analógicos e digitais e atividades de aprendizagem.", "Eletrônica · Analógico · Digital", false, null],
+  [15, "XMI-MSIM", "E", "https://github.com/tschoonj/xmimsim", "Simulador Monte Carlo da resposta de espectrômetros de raios X por energia dispersiva (EDXRF), com interface gráfica.", "Raios X · Monte Carlo · Espectroscopia", false, "app"],
+  [16, "EveryCircuit", "B", "https://everycircuit.com/", "Aplicação de simulação de circuitos com visualização animada do comportamento elétrico e edição de componentes.", "Circuitos · Simulação · Educação", false, null],
+  [17, "CircuitLab", "B", "https://www.circuitlab.com/", "Editor de diagramas e simulador de circuitos para análise de circuitos elétricos e eletrônicos.", "Circuitos · Análise elétrica", false, "web"],
 
-  [18,"Physion","C","https://physion.net/","Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante.","Física · Mecânica · Juntas",false],
-  [19,"Working Model 2D","C","https://www.design-simulation.com/WM2DWeb/","Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos.","Mecânica · Cinemática · Dinâmica",false],
-  [20,"MotionGen","C","https://motiongen.io/","Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.","Mecanismos · Cinemática · Projeto",false],
-  [21,"Gear Generator","C","https://geargenerator.com/","Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.","Engrenagens · Transmissão · Mecânica",false],
-  [22,"507 Mechanical Movements","C","https://507movements.com/","Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.","Mecanismos · Biblioteca visual",false],
-  [23,"WebGL Fluid Simulation","E","https://paveldogreat.github.io/WebGL-Fluid-Simulation/","Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.","Fluidos · WebGL · Visualização",false],
-  [24, "FreeSim", "E", "https://github.com/nmerovingian/FreeSim", "Simulador de reações eletroquímicas e voltametria, com modelos cinéticos como Butler-Volmer e Marcus-Hush.", "Eletroquímica · Voltametria · Cinética", false],
+  [18, "Physion", "C", "https://physion.net/", "Ambiente de física 2D para criar cenas com corpos, juntas, forças e mecanismos e observar a dinâmica resultante.", "Física · Mecânica · Juntas", false, "web"],
+  [19, "Working Model 2D", "C", "https://www.design-simulation.com/WM2DWeb/", "Ferramenta de modelagem e simulação de mecanismos em 2D, com foco em cinemática, dinâmica, forças e gráficos.", "Mecânica · Cinemática · Dinâmica", false, "web"],
+  [20, "MotionGen", "C", "https://motiongen.io/", "Ferramenta para projetar e simular mecanismos articulados, criar elos e juntas e observar trajetórias e movimentos.", "Mecanismos · Cinemática · Projeto", false, "web"],
+  [21, "Gear Generator", "C", "https://geargenerator.com/", "Ferramenta para construir conjuntos de engrenagens e observar a transmissão de movimento e relações entre rodas dentadas.", "Engrenagens · Transmissão · Mecânica", false, "web"],
+  [22, "507 Mechanical Movements", "C", "https://507movements.com/", "Catálogo visual de mecanismos mecânicos animados, incluindo cames, engrenagens, articulações e conversão de movimento.", "Mecanismos · Biblioteca visual", false, "web"],
+  [23, "WebGL Fluid Simulation", "E", "https://paveldogreat.github.io/WebGL-Fluid-Simulation/", "Demonstração interativa de fluidos em tempo real. Permite interferir na simulação e observar padrões de escoamento e mistura.", "Fluidos · WebGL · Visualização", false, "web"],
+  [24, "FreeSim", "E", "https://github.com/nmerovingian/FreeSim", "Simulador de reações eletroquímicas e voltametria, com modelos cinéticos como Butler-Volmer e Marcus-Hush.", "Eletroquímica · Voltametria · Cinética", false, "app"],
 
-  [25,"LearnChemE","D","https://learncheme.com/simulations/","Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.","Engenharia química · Processos · Educação",true],
-  [26,"CHOUPO","D","https://www.choupo.org/","Ferramentas e simulações de processos químicos e operações unitárias, incluindo destilação, reatores e balanços de massa e energia.","Engenharia química · Operações unitárias",true],
-  [27, "EMSO", "D", "https://www.emsoworld.com/", "Simulador de fluxogramas de processos químicos com modelagem por equações e extensões em C/C++/Fortran, apresentado como alternativa ao DWSIM.", "Fluxogramas · Processos · Modelagem", false],
-  [28,"OpenModelica","D","https://openmodelica.org/","Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle.","Modelagem · Sistemas físicos · Controle",false],
+  [25, "LearnChemE", "D", "https://learncheme.com/simulations/", "Biblioteca de simulações de engenharia química, com temas como transferência de calor, reatores, separações, termodinâmica e controle de processos.", "Engenharia química · Processos · Educação", true, null],
+  [26, "CHOUPO", "D", "https://www.choupo.org/", "Ferramentas e simulações de processos químicos e operações unitárias, incluindo destilação, reatores e balanços de massa e energia.", "Engenharia química · Operações unitárias", true, null],
+  [27, "EMSO", "D", "https://www.emsoworld.com/", "Simulador de fluxogramas de processos químicos com modelagem por equações e extensões em C/C++/Fortran, apresentado como alternativa ao DWSIM.", "Fluxogramas · Processos · Modelagem", false, "app"],
+  [28, "OpenModelica", "D", "https://openmodelica.org/", "Ambiente de modelagem e simulação de sistemas físicos multidomínio, incluindo sistemas térmicos, mecânicos, elétricos e de controle.", "Modelagem · Sistemas físicos · Controle", false, "app"],
 
-  [29,"PhET","E","https://phet.colorado.edu/pt/","Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata.","Ciência · Física · Química",false],
-  [30,"oPhysics","E","https://ophysics.com/","Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo.","Física · Experimentos · Educação",false],
-  [31,"Walter Fendt","E","https://www.walter-fendt.de/html5/phen/","Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados.","Física · HTML5 · Educação",false],
+  [29, "PhET", "E", "https://phet.colorado.edu/pt/", "Coleção de laboratórios interativos de física, química, matemática e outras ciências, com variáveis manipuláveis e visualização imediata.", "Ciência · Física · Química", false, "web"],
+  [30, "oPhysics", "E", "https://ophysics.com/", "Coleção de experiências e simulações de física, com foco em mecânica, ondas, óptica, eletricidade e magnetismo.", "Física · Experimentos · Educação", false, "web"],
+  [31, "Walter Fendt", "E", "https://www.walter-fendt.de/html5/phen/", "Coleção de simulações HTML5 de fenômenos físicos, com controles para alterar parâmetros e observar resultados.", "Física · HTML5 · Educação", false, "web"],
 
-  [32,"Webots","F","https://cyberbotics.com/","Simulador robótico 3D com robôs, sensores, atuadores e ambientes físicos. Permite programar comportamentos e testar algoritmos de navegação e controle.","Robótica · Sensores · Simulação 3D",false],
-  [33, "Dyssol-open", "D", "https://github.com/DyssolTEC/Dyssol-open", "Simulador de código aberto para fluxogramas de processos com sólidos e simulação dinâmica.", "Fluxogramas · Sólidos · Simulação dinâmica", false],
-  [34, "ReactorApp", "D", "https://es.mathworks.com/matlabcentral/fileexchange/76917-reactorapp-toolbox", "Toolbox em MATLAB para simular e otimizar reatores químicos.", "Reatores · MATLAB · Otimização", false],
-  [35, "Scilab / Xcos", "H", "https://www.scilab.org/", "Ambiente de cálculo numérico com o Xcos, que simula sistemas dinâmicos por diagramas de blocos, usado em controle e processos.", "Diagramas de blocos · Controle · Sistemas dinâmicos", false],
-  [36,"CoppeliaSim","F","https://www.coppeliarobotics.com/","Ambiente de simulação de robôs e automação com sensores, atuadores, manipuladores, scripts e cenas virtuais.","Robótica · Automação · Simulação",false],
-  [37, "COSTEP: Tennessee Eastman em Simulink", "H", "https://github.com/ElsevierSoftwareX/SOFTX-D-24-00664", "Modelo completo e aberto, em Simulink, do processo Tennessee Eastman, benchmark clássico para estudar controle de processos.", "Tennessee Eastman · Simulink · Controle", false],
-  [38, "ir.cheminfo.org (Making Molecules Vibrate)", "E", "https://ir.cheminfo.org/", "Laboratório virtual de espectroscopia no infravermelho que roda no navegador: a pessoa desenha uma molécula, vê o espectro IR calculado e animações das vibrações ligadas a cada pico.", "Espectroscopia IR · Química · Ensino", false],
-  [39,"RoboDK","F","https://robodk.com/","Software para programação offline e simulação de robôs industriais, com bibliotecas de braços robóticos e células de trabalho.","Robótica industrial · OLP · Células",false],
-  [40, "Kinetix", "E", "https://github.com/aldanads/Kinetix", "Simulador Monte Carlo cinético em Python para deposição de filmes finos, recozimento e memristores.", "Monte Carlo cinético · Filmes finos · Python", false],
+  [32, "Webots", "F", "https://cyberbotics.com/", "Simulador robótico 3D com robôs, sensores, atuadores e ambientes físicos. Permite programar comportamentos e testar algoritmos de navegação e controle.", "Robótica · Sensores · Simulação 3D", false, "app"],
+  [33, "Dyssol-open", "D", "https://github.com/DyssolTEC/Dyssol-open", "Simulador de código aberto para fluxogramas de processos com sólidos e simulação dinâmica.", "Fluxogramas · Sólidos · Simulação dinâmica", false, "app"],
+  [34, "ReactorApp", "D", "https://es.mathworks.com/matlabcentral/fileexchange/76917-reactorapp-toolbox", "Toolbox em MATLAB para simular e otimizar reatores químicos.", "Reatores · MATLAB · Otimização", false, "matlab"],
+  [35, "Scilab / Xcos", "H", "https://www.scilab.org/", "Ambiente de cálculo numérico com o Xcos, que simula sistemas dinâmicos por diagramas de blocos, usado em controle e processos.", "Diagramas de blocos · Controle · Sistemas dinâmicos", false, "app"],
+  [36, "CoppeliaSim", "F", "https://www.coppeliarobotics.com/", "Ambiente de simulação de robôs e automação com sensores, atuadores, manipuladores, scripts e cenas virtuais.", "Robótica · Automação · Simulação", false, "app"],
+  [37, "COSTEP: Tennessee Eastman em Simulink", "H", "https://github.com/ElsevierSoftwareX/SOFTX-D-24-00664", "Modelo completo e aberto, em Simulink, do processo Tennessee Eastman, benchmark clássico para estudar controle de processos.", "Tennessee Eastman · Simulink · Controle", false, "matlab"],
+  [38, "ir.cheminfo.org (Making Molecules Vibrate)", "E", "https://ir.cheminfo.org/", "Laboratório virtual de espectroscopia no infravermelho que roda no navegador: a pessoa desenha uma molécula, vê o espectro IR calculado e animações das vibrações ligadas a cada pico.", "Espectroscopia IR · Química · Ensino", false, "web"],
+  [39, "RoboDK", "F", "https://robodk.com/", "Software para programação offline e simulação de robôs industriais, com bibliotecas de braços robóticos e células de trabalho.", "Robótica industrial · OLP · Células", false, "app"],
+  [40, "Kinetix", "E", "https://github.com/aldanads/Kinetix", "Simulador Monte Carlo cinético em Python para deposição de filmes finos, recozimento e memristores.", "Monte Carlo cinético · Filmes finos · Python", false, "app"],
 
-  [41,"AUTRYX","G","https://autryx.online/","Laboratório de simulação industrial online: circuitos elétricos, PLC em Ladder multimarca, processos 3D, HMI e aulas virtuais. Roda no navegador.","PLC · Ladder · HMI · 3D",true],
-  [42,"ProfSims","G","https://profsims.com/","Coleção de simuladores de engenharia que abrange vibrações, estática, química, termodinâmica e circuitos elétricos.","Engenharia · Física · Química",false],
-  [43,"LiveSimulators","G","https://livesimulators.com/","Laboratório multidisciplinar de simulações de engenharia elétrica, mecânica, química, instrumentação e outras áreas.","Engenharia · Instrumentação · Simulação",true],
-  [44,"Sim Assist","G","https://www.sim-assist.com/","Ferramenta de simulação de automação que combina cenários 3D e programação de PLC em Structured Text, Ladder e Function Block Diagram.","Automação · PLC · 3D",false],
-  [45,"PLC Gym","G","https://plcgym.com/online-plc-simulator","Simulador de PLC com exemplos de máquinas e processos, como bombas, tanques e linhas de envase, para observar a resposta à lógica de controle.","PLC · Máquinas · Treinamento",false],
-  [46,"Leviuxe PLC Simulator","G","https://www.leviuxe.com/en/plc-simulator/","Ambiente de programação e simulação de PLC com Ladder e SCL, painel elétrico e cenários 3D com sensores, cilindros e transportadores.","PLC · Ladder · Fábrica 3D",true],
-  [47,"Studomate","G","https://studomate.com/en","Ferramenta de automação com recursos de GRAFCET, Ladder, HMI animada e cenas 3D para estudar sequências e sistemas de controle.","Automação · GRAFCET · HMI",false],
-  [48,"Virtual Lab","G","https://virtual-lab.in/","Laboratório virtual de engenharia com experimentos de transferência de calor e parâmetros ajustáveis, como vazão, temperatura e materiais.","Transferência de calor · Laboratório",false],
+  [41, "AUTRYX", "G", "https://autryx.online/", "Laboratório de simulação industrial online: circuitos elétricos, PLC em Ladder multimarca, processos 3D, HMI e aulas virtuais. Roda no navegador.", "PLC · Ladder · HMI · 3D", true, "web"],
+  [42, "ProfSims", "G", "https://profsims.com/", "Coleção de simuladores de engenharia que abrange vibrações, estática, química, termodinâmica e circuitos elétricos.", "Engenharia · Física · Química", false, null],
+  [43, "LiveSimulators", "G", "https://livesimulators.com/", "Laboratório multidisciplinar de simulações de engenharia elétrica, mecânica, química, instrumentação e outras áreas.", "Engenharia · Instrumentação · Simulação", true, null],
+  [44, "Sim Assist", "G", "https://www.sim-assist.com/", "Ferramenta de simulação de automação que combina cenários 3D e programação de PLC em Structured Text, Ladder e Function Block Diagram.", "Automação · PLC · 3D", false, null],
+  [45, "PLC Gym", "G", "https://plcgym.com/online-plc-simulator", "Simulador de PLC com exemplos de máquinas e processos, como bombas, tanques e linhas de envase, para observar a resposta à lógica de controle.", "PLC · Máquinas · Treinamento", false, "web"],
+  [46, "Leviuxe PLC Simulator", "G", "https://www.leviuxe.com/en/plc-simulator/", "Ambiente de programação e simulação de PLC com Ladder e SCL, painel elétrico e cenários 3D com sensores, cilindros e transportadores.", "PLC · Ladder · Fábrica 3D", true, null],
+  [47, "Studomate", "G", "https://studomate.com/en", "Ferramenta de automação com recursos de GRAFCET, Ladder, HMI animada e cenas 3D para estudar sequências e sistemas de controle.", "Automação · GRAFCET · HMI", false, null],
+  [48, "Virtual Lab", "G", "https://virtual-lab.in/", "Laboratório virtual de engenharia com experimentos de transferência de calor e parâmetros ajustáveis, como vazão, temperatura e materiais.", "Transferência de calor · Laboratório", false, "web"],
 
-  [49,"Dashcaf","H","https://dashcaf.com/","Simulador de sistemas dinâmicos por diagramas de blocos, com modelos de motores, transportadores, bombas, trocadores de calor e malhas PID.","Sistemas dinâmicos · PID · Processos",true],
-  [50,"Control Playground","H","https://control.terrypacker.com/","Laboratório de controle de processos com controladores PID, modelos dinâmicos, ruído, atraso e gráficos de resposta.","Controle · PID · Dinâmica",false]
+  [49, "Dashcaf", "H", "https://dashcaf.com/", "Simulador de sistemas dinâmicos por diagramas de blocos, com modelos de motores, transportadores, bombas, trocadores de calor e malhas PID.", "Sistemas dinâmicos · PID · Processos", true, null],
+  [50, "Control Playground", "H", "https://control.terrypacker.com/", "Laboratório de controle de processos com controladores PID, modelos dinâmicos, ruído, atraso e gráficos de resposta.", "Controle · PID · Dinâmica", false, "web"]
 ];
 
 // og:image declarada por cada site (lidas da página). Itens sem entrada ficam só com texto.
@@ -370,7 +371,7 @@ function renderCats(){
   });
   const vb = $("views");
   vb.innerHTML = "";
-  [["all", "Todos"], ["saved", "Salvos (" + favs.size + ")"]].forEach(([id, label]) => {
+  [["all", "Todos"], ["saved", "Salvos (" + favs.size + ")"], ["web", "No navegador"], ["app", "Instalar"]].forEach(([id, label]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip";
@@ -408,13 +409,24 @@ function matchesCat(item){ return state.cat === "all" || item[2] === state.cat; 
 function matches(item){
   if (!matchesCat(item)) return false;
   if (state.view === "saved" && !favs.has(item[0])) return false;
+  if (state.view === "web" && item[7] !== "web") return false;
+  if (state.view === "app" && item[7] !== "app" && item[7] !== "matlab") return false;
   if (!state.q) return true;
   return (item[1] + " " + item[4] + " " + item[5]).toLowerCase().includes(state.q);
 }
 
+// Como roda (campo 8 de cada item): "web" = no navegador, "app" = instalar, "matlab" = precisa de MATLAB; null = ainda não confirmado.
+const COMO = {web: "No navegador", app: "Instalar", matlab: "Precisa de MATLAB"};
+function comoBadge(c){
+  const b = document.createElement("span");
+  b.className = "badge" + (c === "web" ? "" : " app");
+  b.textContent = COMO[c];
+  return b;
+}
+
 // Padrão 1: itens com imagem representativa (og:image) mantêm o card grande com banner.
 function bannerCard(item, catName){
-  const [n, name, cat, url, desc, tags, verified] = item;
+  const [n, name, cat, url, desc, tags, verified, como] = item;
   const el = document.createElement("article");
   el.className = "card";
   const ph = () => {
@@ -436,6 +448,7 @@ function bannerCard(item, catName){
   el.insertAdjacentHTML("beforeend", `
     <div class="top"></div>
     <h2></h2><p></p><div class="tags"></div><a target="_blank" rel="noopener noreferrer"></a>`);
+  if (como) el.querySelector(".top").appendChild(comoBadge(como));
   el.querySelector(".top").appendChild(favBtn(item));
   el.dataset.n = String(n);
   el.querySelector("h2").textContent = name;
@@ -448,7 +461,7 @@ function bannerCard(item, catName){
 
 // Padrão 2: sem imagem ou só com favicon/logotipo: card compacto com miniatura quadrada.
 function card(item){
-  const [n, name, cat, url, desc, tags, verified] = item;
+  const [n, name, cat, url, desc, tags, verified, como] = item;
   const catName = CATS.find(c => c.id === cat).name;
   const isIcon = u => /favicon|apple-touch-icon|\.ico(\?|$)|\.svg(\?|$)|logo|icon/i.test(u);
   if (IMAGES[n] && !NO_IMAGE.has(n) && !isIcon(IMAGES[n])) return bannerCard(item, catName);
@@ -486,7 +499,7 @@ function card(item){
   el.dataset.n = String(n);
   body.querySelector("h2").textContent = name;
   body.querySelector("p").textContent = desc;
-  body.querySelector(".tags").textContent = catName;
+  body.querySelector(".tags").textContent = catName + (como ? " · " + COMO[como] : "");
   const a = body.querySelector("a");
   a.href = url;
   try { a.textContent = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { a.textContent = url; }

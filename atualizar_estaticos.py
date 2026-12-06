@@ -19,6 +19,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 INDEX = AQUI / "index.html"
+COMO = {"web": "no navegador", "app": "instalar", "matlab": "precisa de MATLAB"}
 INI, FIM = "<!-- lv:noscript:inicio -->", "<!-- lv:noscript:fim -->"
 
 
@@ -36,16 +37,18 @@ def main():
 
     with open(AQUI / "laboratorios-virtuais.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["numero", "nome", "categoria", "url", "descricao", "temas"])
+        w.writerow(["numero", "nome", "categoria", "url", "descricao", "temas", "como_roda"])
         for n, nome, c, url, desc, temas, *_ in itens:
-            w.writerow([n, nome, cats[c], url, desc, temas])
+            w.writerow([n, nome, cats[c], url, desc, temas, COMO.get(_[1] if len(_) > 1 else None, "")])
 
     partes = [INI, "<noscript><h2>Referências por categoria</h2>"]
     for c, cn in cats.items():
         partes.append(f"<h3>{html.escape(cn)}</h3><ul>")
-        for n, nome, cc, url, desc, *_ in itens:
+        for n, nome, cc, url, desc, temas, *_ in itens:
             if cc == c:
-                partes.append(f'<li><a href="{html.escape(url)}" rel="noopener noreferrer">{html.escape(nome)}</a>: {html.escape(desc)}</li>')
+                como = COMO.get(_[1] if len(_) > 1 else None)
+                sufixo = f" ({como})" if como else ""
+                partes.append(f'<li><a href="{html.escape(url)}" rel="noopener noreferrer">{html.escape(nome)}</a>: {html.escape(desc)}{html.escape(sufixo)}</li>')
         partes.append("</ul>")
     partes.append("</noscript>")
     partes.append(FIM)
