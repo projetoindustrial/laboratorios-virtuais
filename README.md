@@ -41,6 +41,7 @@ Faz parte do Projeto Industrial. Projeto irmão: [Bancada Industrial](https://pr
 | `atualizar_estaticos.py` | Regenera o CSV e o bloco sem JavaScript a partir de `ITEMS`. |
 | `laboratorios-virtuais.csv` | A lista em CSV (UTF-8), linkada no rodapé. |
 | `og-image.png` | Imagem de compartilhamento (1200×630). |
+| `BACKLOG.md` | Pendências e decisões em aberto. |
 
 ## Como atualizar
 
