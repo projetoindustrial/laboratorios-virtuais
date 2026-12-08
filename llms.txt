@@ -1,0 +1,14 @@
+# Laboratórios Virtuais
+
+> 50 referências de simulação e projetos interativos em engenharia, eletrônica, robótica, automação, processos e controle.
+
+## Páginas
+- [Página inicial](https://projetoindustrial.github.io/laboratorios-virtuais/): lista das referências
+
+## Dados
+- [laboratorios-virtuais.csv](https://projetoindustrial.github.io/laboratorios-virtuais/laboratorios-virtuais.csv)
+
+## Aviso
+Os nomes, marcas e imagens dos sites listados pertencem aos respectivos donos. Cada item aponta para o site de origem.
+
+Índice geral: [Projeto Industrial](https://projetoindustrial.github.io/)
