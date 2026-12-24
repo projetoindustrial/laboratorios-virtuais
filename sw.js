@@ -1,6 +1,6 @@
 // Service worker dos Laboratórios Virtuais: rede primeiro, cópia local se estiver sem internet.
 // Como busca sempre na rede quando há conexão, não precisa subir versão a cada mudança no site.
-const V = 'lv-v1';
+const V = 'lv-v2';
 const BASE = ['./', 'index.html', 'covers.json', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
