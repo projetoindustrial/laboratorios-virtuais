@@ -1,0 +1,10 @@
+name: testes
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node --test tests/emulador.test.js
