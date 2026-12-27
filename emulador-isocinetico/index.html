@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+<title>Emulador de amostragem isocinética</title>
+<meta name="description" content="Painel didático que emula a amostragem isocinética numa torre de bancada, com falhas. Modelo simplificado, sem ensaios reais.">
+<style>
+:root{--f:#e7ecea;--p:#fff;--t:#14231f;--m:#52635d;--l:#b9c6c1;--ok:#17734a;--al:#8a5a00;--er:#a8261b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--f:#101a18;--p:#182523;--t:#e4eeea;--m:#9db1aa;--l:#344843;--ok:#5fd39b;--al:#f0b84a;--er:#ff8a7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1{font-size:1.5rem;line-height:1.2}h2{font-size:1.05rem}
+.aviso{border-left:4px solid var(--al);padding-left:12px;color:var(--m)}
+section{background:var(--p);border:1px solid var(--l);border-radius:6px;padding:14px;margin:12px 0}
+#i{font-size:3.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.ok{color:var(--ok)}.al{color:var(--al)}.er{color:var(--er)}
+dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0}dd{margin:0;font-variant-numeric:tabular-nums}
+label{display:block;margin:10px 0}input[type=range],select{width:100%}select,button{font:inherit;padding:6px}
+canvas{width:100%;height:140px;display:block}a{color:inherit}
+</style></head><body><main>
+<p><a href="../">Laboratórios Virtuais</a></p>
+<h1>Emulador de amostragem isocinética</h1>
+<p class="aviso">Modelo didático de um projeto que não foi construído. Não há ensaios reais, e os números não servem para laudo.</p>
+<section aria-labelledby="hp"><h2 id="hp">Painel</h2>
+<div>Índice isocinético</div><div id="i">0%</div><p id="estado" role="status"></p>
+<canvas id="g" width="680" height="140" role="img" aria-label="Histórico do índice; a faixa marca 90 a 110%"></canvas>
+<dl><dt>Velocidade no duto</dt><dd id="vs"></dd><dt>Pressão no Pitot: real</dt><dd id="dp"></dd><dt>Pressão no Pitot: lida</dt><dd id="lido"></dd><dt>Vazão da bomba / limite</dt><dd id="q"></dd></dl></section>
+<section><h2>Comandos</h2>
+<label>Ventoinha: <output id="ov"></output><input type="range" id="ventoinha" min="10" max="100" value="50"></label>
+<label>Sensor de pressão<select id="sensor"><option value="dpf">DPF, erro de ±75 Pa (projeto)</option><option value="map">MAP absoluto, erro de ±1150 Pa (projeto)</option><option value="baixa">Faixa baixa, erro de ±5 Pa (hipótese)</option></select></label>
+<label>Bomba<select id="bomba"><option value="40">40 L/min (projeto)</option><option value="80">80 L/min (hipótese)</option></select></label></section>
+<section><h2>Falhas</h2>
+<label>Entupimento do filtro: <output id="of"></output><input type="range" id="filtro" min="0" max="100" value="0"></label>
+<label><input type="checkbox" id="vazamento"> Vazamento de 6 L/min na linha</label>
+<label><input type="checkbox" id="falhaCan"> ECU sem resposta (aborta após 500 ms)</label>
+<button id="rearmar">Rearmar amostragem</button></section>
+<p>Simplificações: bocal de 7,75 mm, ar a 1,17 kg/m³, Cp suposto de 0,84, erro do sensor oscilando em metade da faixa, vazamento e perda do filtro arbitrários.</p>
+</main>
+<script src="modelo.js"></script>
+<script>
+const $=id=>document.getElementById(id),n=(v,d=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
+let s=Modelo.novo(),h=[];
+$('rearmar').onclick=()=>{if(!$('falhaCan').checked){s=Modelo.novo();h=[]}};
+setInterval(()=>{
+  const c={ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
+  const r=Modelo.passo(s,c),fora=r.indice<90||r.indice>110,k=r.abortado||fora?'er':Math.abs(r.indice-100)>5?'al':'ok';
+  $('i').textContent=n(r.indice)+'%';$('i').className=k;
+  const msg=r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
+  if($('estado').textContent!==msg)$('estado').textContent=msg;
+  $('ov').textContent=c.ventoinha+'%';$('of').textContent=c.filtro+'%';
+  $('vs').textContent=n(r.vs,1)+' m/s';$('dp').textContent=n(r.dp)+' Pa';$('lido').textContent=n(r.lido)+' Pa';$('q').textContent=n(r.qBomba,1)+' / '+n(r.qMax,1)+' L/min';
+  h.push(r.indice);if(h.length>170)h.shift();
+  const x=$('g').getContext('2d'),y=v=>140-Math.min(v,200)*0.7,cor=getComputedStyle(document.body).color;
+  x.clearRect(0,0,680,140);x.globalAlpha=.15;x.fillStyle=cor;x.fillRect(0,y(110),680,14);x.globalAlpha=1;
+  x.strokeStyle=cor;x.lineWidth=2;x.beginPath();h.forEach((v,j)=>x.lineTo(j*4,y(v)));x.stroke();
+},200);
+</script></body></html>
