@@ -12,6 +12,8 @@ globalThis.P = {
   perdaFiltro: [0.6, '', 'premissa', 'Fração de vazão perdida com filtro 100% entupido'],
   vazamento: [6, 'L/min', 'premissa', 'Vazão do vazamento simulado'],
   abortoCan: [0.5, 's', 'projeto', 'Silêncio da ECU que aborta'],
+  dutoDi: [94, 'mm', 'projeto', 'Diâmetro interno do duto'],
+  talcoMax: [2, 'g/min', 'premissa', 'Alimentação de talco a 100%'],
   dt: [0.2, 's', 'projeto', 'Ciclo de controle']
 };
 globalThis.v = k => P[k][0];

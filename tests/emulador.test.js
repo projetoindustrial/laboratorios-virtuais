@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'modelo']) require(`../emulador-isocinetico/${m}.js`);
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -13,3 +13,6 @@ test('escoamento', () => assert.strictEqual(Math.round(Escoamento.pressao(8)), 5
 test('sensores: erro limitado', () => { const s = Modelo.novo(7); for (s.t = 0; s.t < 50; s.t += 0.2) assert(Math.abs(Sensores.ler(s, 2000, 'dpf') - 2000) <= 0.7 * 75); });
 test('controle: aborto zera a bomba', () => assert.strictEqual(Controle.bomba({ cmd: 1, abortado: true }, 20, 40), 0));
 test('mesma semente, mesma série', () => { const serie = n => { const s = Modelo.novo(n); return Array.from({ length: 50 }, () => Modelo.passo(s, base).lido); }; assert.deepStrictEqual(serie(3), serie(3)); assert.notDeepStrictEqual(serie(3), serie(4)); });
+test('Cp real diferente do suposto desvia o índice', () => assert(Math.abs(rodar({ cpReal: 0.76 }).indice - 110.5) < 3));
+test('sonda desalinhada 30 graus invalida', () => assert(rodar({ angulo: 30 }).indice < 90));
+test('concentração de talco', () => { assert(Math.abs(Torre.concentracao(100, 10) - 0.480) < 0.001); assert.strictEqual(Torre.concentracao(50, 0), 0); });
