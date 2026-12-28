@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'registro', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -26,3 +26,9 @@ test('carga nominal máxima não alarma', () => { const r = rodar({ ventoinha: 1
 test('sobrecarga desarma e trava', () => { const s = Modelo.novo(); rodar({ sobrecarga: 80 }, s); const r = rodar({}, s); assert(r.disjuntor && r.vs === 0 && r.qBomba === 0); });
 test('obstrução reduz a carga', () => { const s = Modelo.novo(); let viu = false; for (let i = 0; i < 900; i++) viu = Modelo.passo(s, { ...base, ventoinha: 100, obstruido: true }).reduzir || viu; assert(viu); });
 test('watchdog zera o PWM após 500 ms', () => { const s = Modelo.novo(); rodar({}, s); assert(!rodar({ travou: true }, s, 2).desligado); assert.strictEqual(rodar({ travou: true }, s, 1).qBomba, 0); });
+const campanha = (c, passos = 310) => { const s = Modelo.novo(), g = Registro.novo(); rodar(c, s); for (let i = 0; i < passos; i++) Registro.acumular(g, Modelo.passo(s, { ...base, ...c }), 6); return g; };
+test('campanha nominal é válida', () => { const r = Registro.resultado(campanha({ talco: 30 }), 25, 101.325, true); assert(r.valida, r.motivos); assert(Math.abs(r.conc - 0.156) < 0.01, r.conc); assert(Math.abs(r.normal - r.medido) < 1e-9); });
+test('correção para 25 °C', () => { const r = Registro.resultado(campanha({}), 40, 101.325, true); assert(Math.abs(r.normal / r.medido - 298.15 / 313.15) < 1e-9); });
+test('vazamento engana os instrumentos', () => { const r = Registro.resultado(campanha({ vazamento: true }), 25, 101.325, null); assert(r.indice > 95 && r.indiceReal < 90); assert(!r.valida); });
+test('curta duração invalida', () => assert(!Registro.resultado(campanha({}, 10), 25, 101.325, true).valida));
+test('CSV e relatório marcados como simulados', () => { const g = campanha({}); assert(Registro.csv(g).startsWith('# SIMULADO')); assert(Registro.relatorio(g, Registro.resultado(g, 25, 101.325, true)).includes('SIMULADO')); });

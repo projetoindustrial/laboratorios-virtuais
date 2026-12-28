@@ -31,6 +31,7 @@ globalThis.P = {
   watchdog: [0.5, 's', 'projeto', 'Watchdog do software'],
   quedaNormal: [0.02, 'inHg', 'premissa', 'Queda no ensaio sem vazamento'],
   quedaVazando: [6, 'inHg', 'premissa', 'Queda no ensaio com vazamento'],
+  duracaoMin: [60, 's', 'premissa', 'Duração mínima da amostra'],
   dt: [0.2, 's', 'projeto', 'Ciclo de controle']
 };
 globalThis.v = k => P[k][0];
