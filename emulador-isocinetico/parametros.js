@@ -20,6 +20,17 @@ globalThis.P = {
   abortoCan: [0.5, 's', 'projeto', 'Silêncio da ECU que aborta'],
   dutoDi: [94, 'mm', 'projeto', 'Diâmetro interno do duto'],
   talcoMax: [2, 'g/min', 'premissa', 'Alimentação de talco a 100%'],
+  wLogica: [55, 'W', 'projeto', 'Consumo da lógica'],
+  wVent: [152, 'W', 'premissa', 'Ventoinhas a 100%'],
+  wBomba: [480, 'W', 'projeto', 'Motor da bomba a 100%'],
+  disjuntor: [100, 'A', 'projeto', 'Disjuntor do barramento'],
+  kTermico: [0.5, '°C/A', 'premissa', 'Aquecimento por ampere'],
+  tauTermico: [20, 's', 'premissa', 'Constante térmica (acelerada)'],
+  tempAlerta: [65, '°C', 'projeto', 'Alerta de temperatura'],
+  tempReduz: [70, '°C', 'projeto', 'Redução de carga'],
+  watchdog: [0.5, 's', 'projeto', 'Watchdog do software'],
+  quedaNormal: [0.02, 'inHg', 'premissa', 'Queda no ensaio sem vazamento'],
+  quedaVazando: [6, 'inHg', 'premissa', 'Queda no ensaio com vazamento'],
   dt: [0.2, 's', 'projeto', 'Ciclo de controle']
 };
 globalThis.v = k => P[k][0];
