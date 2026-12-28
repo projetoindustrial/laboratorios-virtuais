@@ -25,14 +25,17 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <canvas id="g" width="680" height="140" role="img" aria-label="Histórico do índice; a faixa marca 90 a 110%"></canvas>
 <dl><dt>Velocidade no duto</dt><dd id="vs"></dd><dt>Pressão no Pitot: real</dt><dd id="dp"></dd><dt>Pressão no Pitot: lida</dt><dd id="lido"></dd><dt>Vazão da bomba / limite</dt><dd id="q"></dd></dl></section>
 <section><h2>Torre</h2><canvas id="torre" width="300" height="400" style="height:auto;max-width:300px;margin:auto" role="img" aria-label="Torre com colmeia, portas P1, P2 e P3 e sonda em P2"></canvas><p id="conc"></p></section>
+<section><h2>Cadeia de controle</h2><p>Sensores → ECU → CAN → ESP32 → Zynq (PI) → bomba</p><dl><dt>Comunicação</dt><dd id="can"></dd><dt>Comando da bomba</dt><dd id="cmd"></dd><dt>Perda no HEPA</dt><dd id="perda"></dd><dt>Massa coletada</dt><dd id="massa"></dd></dl></section>
 <section><h2>Comandos</h2>
 <label>Vibrador de talco: <output id="ot"></output><input type="range" id="talco" min="0" max="100" value="30"></label>
 <label>Ventoinha: <output id="ov"></output><input type="range" id="ventoinha" min="10" max="100" value="50"></label>
 <label>Sensor de pressão<select id="sensor"><option value="baixa">0–500 Pa, ±1,25 Pa (decidido)</option><option value="dpf">DPF, erro de ±75 Pa (anterior)</option><option value="map">MAP absoluto, erro de ±1150 Pa (anterior)</option></select></label>
+<label>Controle da bomba<select id="modo"><option value="auto">Automático (PI)</option><option value="manual">Manual</option></select></label>
+<label>Comando manual: <output id="om"></output><input type="range" id="manual" min="0" max="100" value="40" disabled></label>
 <label>Bocal<select id="bocal"><option value="6">6 mm (decidido)</option><option value="7.75">7,75 mm (anterior)</option></select></label>
 <label>Bomba<select id="bomba"><option value="40">40 L/min (projeto)</option><option value="80">80 L/min (hipótese)</option></select></label></section>
 <section><h2>Falhas</h2>
-<label>Entupimento do filtro: <output id="of"></output><input type="range" id="filtro" min="0" max="100" value="0"></label>
+<label>Aumento extra da perda do HEPA: <output id="of"></output><input type="range" id="filtro" min="0" max="2000" step="10" value="0"></label>
 <label>Desalinhamento da sonda: <output id="oa"></output><input type="range" id="angulo" min="0" max="45" value="0"></label>
 <label>Cp real da sonda (o controle supõe 0,84)<input type="number" id="cpReal" value="0.84" min="0.7" max="1" step="0.01"></label>
 <label><input type="checkbox" id="vazamento"> Vazamento de 6 L/min na linha</label>
@@ -50,14 +53,16 @@ for(const [val,un,orig,nome] of Object.values(P)){const t=document.createElement
 $('rearmar').onclick=()=>{if(!$('falhaCan').checked)reiniciar()};
 const torre=Torre.criar($('torre'));
 setInterval(()=>{
-  const c={angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
+  const manual=$('modo').value==='manual';$('manual').disabled=!manual;
+  const c={manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
   const r=Modelo.passo(s,c),fora=r.indice<90||r.indice>110,k=r.abortado||fora?'er':Math.abs(r.indice-100)>5?'al':'ok';
   $('i').textContent=n(r.indice)+'%';$('i').className=k;
   const msg=r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
   if($('estado').textContent!==msg)$('estado').textContent=msg;
-  $('ov').textContent=c.ventoinha+'%'+(r.vs<v('vMin')?' (abaixo da faixa de projeto, 8 a 18,5 m/s)':'');$('of').textContent=c.filtro+'%';
+  $('ov').textContent=c.ventoinha+'%'+(r.vs<v('vMin')?' (abaixo da faixa de projeto, 8 a 18,5 m/s)':'');$('of').textContent='+'+c.filtro+'%';$('om').textContent=$('manual').value+'%';
+  $('can').textContent=r.can;$('cmd').textContent=n(r.cmd*100)+'%';$('perda').textContent=n(r.perda,2)+' kPa (+'+n(r.aumento)+'%)'+(r.trocar?': trocar':'');$('massa').textContent=n(r.massa,2)+' mg';
   $('vs').textContent=n(r.vs,1)+' m/s';$('dp').textContent=n(r.dp)+' Pa';$('lido').textContent=n(r.lido)+' Pa';$('q').textContent=n(r.qBomba,1)+' / '+n(r.qMax,1)+' L/min';
-  const talco=+$('talco').value;torre(r.vs,talco,c.angulo);$('ot').textContent=talco+'%';$('oa').textContent=c.angulo+'°';
+  const talco=c.talco;torre(r.vs,talco,c.angulo);$('ot').textContent=talco+'%';$('oa').textContent=c.angulo+'°';
   $('conc').textContent='Talco no duto: '+n(Torre.concentracao(talco,r.vs),3)+' g/m³';
   h.push(r.indice);if(h.length>170)h.shift();
   const x=$('g').getContext('2d'),y=v=>140-Math.min(v,200)*0.7,cor=getComputedStyle(document.body).color;

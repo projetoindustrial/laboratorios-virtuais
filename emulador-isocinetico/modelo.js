@@ -1,17 +1,21 @@
 // Modelo didático simplificado, não validado experimentalmente.
 globalThis.Modelo = {
-  novo: (semente = 1) => ({ t: 0, cmd: 0, vEst: 0, semDados: 0, abortado: false, rng: semente | 0 }),
+  novo: (semente = 1) => ({ t: 0, cmd: 0, q: 0, eAnt: 0, vEst: 0, semDados: 0, massa: 0, abortado: false, rng: semente | 0 }),
   passo(s, c) {
-    s.t += v('dt');
     const vs = Escoamento.velocidade(c.ventoinha), dp = Escoamento.pressao(vs, c.cpReal, c.angulo), A = Escoamento.areaBocal(c.bocal);
-    const lido = Sensores.ler(s, dp, c.sensor);
-    Controle.comunicar(s, c.falhaCan);
+    let lido = 0;
+    for (let i = 0; i < 2; i++) { s.t += v('dt') / 2; lido += Sensores.ler(s, dp, c.sensor) / 2; } // aquisição a 10 Hz
+    const can = Controle.comunicar(s, c.falhaCan);
     if (!c.falhaCan) s.vEst += 0.5 * (v('cp') * Math.sqrt(2 * lido / v('rho')) - s.vEst);
-    const qMax = c.bomba * (1 - v('perdaFiltro') * c.filtro / 100);
+    const aumento = c.filtro + s.massa * v('perdaPorMg'); // % sobre o HEPA limpo
+    const qMax = Escoamento.vazaoMaxima(c.bomba, aumento);
     const alvo = s.vEst * A * 60000;
-    const qBomba = Controle.bomba(s, alvo, qMax);
+    const qBomba = Controle.bomba(s, alvo, qMax, c);
     const qBocal = Math.max(0, qBomba - (c.vazamento ? v('vazamento') : 0));
+    s.massa += Torre.concentracao(c.talco || 0, vs) * qBocal * v('dt') / 60; // mg
     const indice = vs > 0 ? qBocal / (vs * A * 60000) * 100 : 0;
-    return { vs, dp, lido, qBomba, qMax, indice, saturada: alvo > qMax, abortado: s.abortado };
+    const perda = Escoamento.perdaFiltro(qBomba, aumento);
+    return { vs, dp, lido, qBomba, qMax, indice, can, aumento, perda, massa: s.massa, cmd: s.cmd,
+      trocar: aumento >= v('trocaHepa'), saturada: alvo > qMax, abortado: s.abortado };
   }
 };

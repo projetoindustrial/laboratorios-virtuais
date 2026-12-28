@@ -11,8 +11,13 @@ test('bocal de 6 mm alcança 18,5 m/s com 40 L/min', () => { const r = rodar({ v
 test('parâmetros têm origem', () => assert(Object.values(P).every(p => ['projeto', 'decisão', 'premissa'].includes(p[2]))));
 test('escoamento', () => assert.strictEqual(Math.round(Escoamento.pressao(8)), 53));
 test('sensores: erro limitado', () => { const s = Modelo.novo(7); for (s.t = 0; s.t < 50; s.t += 0.2) assert(Math.abs(Sensores.ler(s, 2000, 'dpf') - 2000) <= 0.7 * 75); });
-test('controle: aborto zera a bomba', () => assert.strictEqual(Controle.bomba({ cmd: 1, abortado: true }, 20, 40), 0));
+test('controle: aborto zera a bomba', () => assert.strictEqual(Controle.bomba({ cmd: 1, q: 9, abortado: true }, 20, 40, {}), 0));
 test('mesma semente, mesma série', () => { const serie = n => { const s = Modelo.novo(n); return Array.from({ length: 50 }, () => Modelo.passo(s, base).lido); }; assert.deepStrictEqual(serie(3), serie(3)); assert.notDeepStrictEqual(serie(3), serie(4)); });
 test('Cp real diferente do suposto desvia o índice', () => assert(Math.abs(rodar({ cpReal: 0.76 }).indice - 110.5) < 3));
 test('sonda desalinhada 30 graus invalida', () => assert(rodar({ angulo: 30 }).indice < 90));
 test('concentração de talco', () => { assert(Math.abs(Torre.concentracao(100, 10) - 0.480) < 0.001); assert.strictEqual(Torre.concentracao(50, 0), 0); });
+test('PI converge sem oscilar além de 110%', () => { const s = Modelo.novo(); const serie = Array.from({ length: 150 }, () => Modelo.passo(s, base).indice); assert(Math.max(...serie) < 110); assert(serie.slice(-20).every(i => Math.abs(i - 100) < 3)); });
+test('modo manual segue o comando', () => assert.strictEqual(rodar({ manual: 40 }).cmd, 0.4));
+test('perde dados e aborta', () => { const s = Modelo.novo(); assert.strictEqual(Controle.comunicar({ ...s }, false), 'ok'); assert.strictEqual(rodar({ falhaCan: true }, s, 1).can, 'sem dados'); assert.strictEqual(rodar({ falhaCan: true }, s, 2).can, 'abortado'); });
+test('HEPA carregado reduz a vazão e pede troca', () => { const r = rodar({ filtro: 2000, ventoinha: 100 }); assert(r.trocar && r.saturada && r.qMax < 25); assert(!rodar({}).trocar); });
+test('talco acumula massa no filtro', () => assert(rodar({ talco: 100 }).massa > 0));
