@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-require('../emulador-isocinetico/modelo.js');
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'modelo']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -8,3 +8,8 @@ test('vazamento invalida a amostra', () => assert(rodar({ vazamento: true }).ind
 test('MAP não serve em baixa velocidade', () => { const r = rodar({ sensor: 'map', ventoinha: 30 }); assert(Math.abs(r.indice - 100) > 10, r.indice); });
 test('ECU muda aborta e trava', () => { const s = Modelo.novo(); rodar({}, s); assert(!rodar({ falhaCan: true }, s, 1).abortado); assert(rodar({ falhaCan: true }, s, 3).abortado); const r = rodar({}, s); assert(r.abortado && r.qBomba === 0); });
 test('bocal de 6 mm alcança 18,5 m/s com 40 L/min', () => { const r = rodar({ ventoinha: 100 }); assert(!r.saturada && r.indice > 95 && r.indice < 105, r.indice); });
+test('parâmetros têm origem', () => assert(Object.values(P).every(p => ['projeto', 'decisão', 'premissa'].includes(p[2]))));
+test('escoamento', () => assert.strictEqual(Math.round(Escoamento.pressao(8)), 53));
+test('sensores: erro limitado', () => { const s = Modelo.novo(7); for (s.t = 0; s.t < 50; s.t += 0.2) assert(Math.abs(Sensores.ler(s, 2000, 'dpf') - 2000) <= 0.7 * 75); });
+test('controle: aborto zera a bomba', () => assert.strictEqual(Controle.bomba({ cmd: 1, abortado: true }, 20, 40), 0));
+test('mesma semente, mesma série', () => { const serie = n => { const s = Modelo.novo(n); return Array.from({ length: 50 }, () => Modelo.passo(s, base).lido); }; assert.deepStrictEqual(serie(3), serie(3)); assert.notDeepStrictEqual(serie(3), serie(4)); });
