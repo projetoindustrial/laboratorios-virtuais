@@ -1,10 +1,11 @@
 // Modelo didático simplificado, não validado experimentalmente.
 (function (g) {
-  const A = Math.PI * (0.00775 / 2) ** 2, RHO = 1.17, CP = 0.84, DT = 0.2;
-  const SENSORES = { map: 1150, dpf: 75, baixa: 5 }; // erro em Pa
+  const RHO = 1.17, CP = 0.84, DT = 0.2;
+  const SENSORES = { map: 1150, dpf: 75, baixa: 1.25 }; // erro em Pa
   const novo = () => ({ t: 0, cmd: 0, vEst: 0, semDados: 0, abortado: false });
   function passo(s, c) {
     s.t += DT;
+    const A = Math.PI * (c.bocal / 2000) ** 2;
     const vs = c.ventoinha / 100 * 18.5;
     const dp = 0.5 * RHO * (vs / CP) ** 2;
     const lido = Math.max(0, dp + SENSORES[c.sensor] * 0.5 * Math.sin(s.t * 0.7));
