@@ -3,7 +3,7 @@ globalThis.Modelo = {
   novo: (semente = 1) => ({ t: 0, cmd: 0, vEst: 0, semDados: 0, abortado: false, rng: semente | 0 }),
   passo(s, c) {
     s.t += v('dt');
-    const vs = Escoamento.velocidade(c.ventoinha), dp = Escoamento.pressao(vs), A = Escoamento.areaBocal(c.bocal);
+    const vs = Escoamento.velocidade(c.ventoinha), dp = Escoamento.pressao(vs, c.cpReal, c.angulo), A = Escoamento.areaBocal(c.bocal);
     const lido = Sensores.ler(s, dp, c.sensor);
     Controle.comunicar(s, c.falhaCan);
     if (!c.falhaCan) s.vEst += 0.5 * (v('cp') * Math.sqrt(2 * lido / v('rho')) - s.vEst);
