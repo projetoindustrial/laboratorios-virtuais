@@ -25,6 +25,15 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <canvas id="g" width="680" height="140" role="img" aria-label="Histórico do índice; a faixa marca 90 a 110%"></canvas>
 <dl><dt>Velocidade no duto</dt><dd id="vs"></dd><dt>Pressão no Pitot: real</dt><dd id="dp"></dd><dt>Pressão no Pitot: lida</dt><dd id="lido"></dd><dt>Vazão da bomba / limite</dt><dd id="q"></dd></dl></section>
 <section><h2>Torre</h2><canvas id="torre" width="300" height="400" style="height:auto;max-width:300px;margin:auto" role="img" aria-label="Torre com colmeia, portas P1, P2 e P3 e sonda em P2"></canvas><p id="conc"></p></section>
+<section><h2>Procedimento</h2>
+<label>Modo<select id="guia"><option value="">Livre</option><option value="1">Guiado</option></select></label>
+<label><input type="checkbox" class="item" id="c1"> Conexões e sonda conferidas</label>
+<label><input type="checkbox" class="item" id="c2"> Filtro instalado e pesado</label>
+<label><input type="checkbox" class="item" id="c3"> Proteção respiratória e contenção do talco</label>
+<label>Critério: queda máxima em 1 min<select id="crit"><option value="0.5">0,5 inHg</option><option value="0.1">0,1 inHg</option></select></label>
+<button id="ensaio">Ensaiar estanqueidade</button> <button id="iniciar">Iniciar amostragem</button>
+<p id="proc" role="status">Ensaio não realizado.</p></section>
+<section><h2>Energia e temperatura</h2><dl><dt>Corrente em 12,2 V</dt><dd id="amp"></dd><dt>Temperatura</dt><dd id="temp"></dd></dl></section>
 <section><h2>Cadeia de controle</h2><p>Sensores → ECU → CAN → ESP32 → Zynq (PI) → bomba</p><dl><dt>Comunicação</dt><dd id="can"></dd><dt>Comando da bomba</dt><dd id="cmd"></dd><dt>Perda no HEPA</dt><dd id="perda"></dd><dt>Massa coletada</dt><dd id="massa"></dd></dl></section>
 <section><h2>Comandos</h2>
 <label>Vibrador de talco: <output id="ot"></output><input type="range" id="talco" min="0" max="100" value="30"></label>
@@ -41,29 +50,40 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <label><input type="checkbox" id="vazamento"> Vazamento de 6 L/min na linha</label>
 <label><input type="checkbox" id="falhaCan"> ECU sem resposta (aborta após 500 ms)</label>
 <label>Semente do cenário<input type="number" id="semente" value="1" min="1" step="1"></label>
+<label>Sobrecarga no barramento: <output id="os"></output><input type="range" id="sobrecarga" min="0" max="80" value="0"></label>
+<label><input type="checkbox" id="obstruido"> Ventilação do gabinete obstruída</label>
+<label><input type="checkbox" id="travou"> Software travado (watchdog)</label>
 <button id="rearmar">Rearmar amostragem</button></section>
 <section><details><summary>Parâmetros e origem</summary><dl id="par"></dl></details></section>
 <p>Simplificações: ar a 1,17 kg/m³, Cp suposto de 0,84, erro do sensor oscilando em metade da faixa, vazamento e perda do filtro arbitrários.</p>
 </main>
-<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
+<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="protecao.js"></script><script src="procedimento.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
 <script>
 const $=id=>document.getElementById(id),n=(v,d=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
 let s,h;const reiniciar=()=>{s=Modelo.novo(+$('semente').value||1);h=[]};reiniciar();$('semente').onchange=reiniciar;
 for(const [val,un,orig,nome] of Object.values(P)){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=nome+' ('+orig+')';d.textContent=n(val,2)+' '+un;$('par').append(t,d)}
-$('rearmar').onclick=()=>{if(!$('falhaCan').checked)reiniciar()};
+$('rearmar').onclick=()=>{if(!$('falhaCan').checked&&!+$('sobrecarga').value)reiniciar()};
 const torre=Torre.criar($('torre'));
+let ensaioOk=null,amostrando=false,timer;
+const invalidar=()=>{clearTimeout(timer);ensaioOk=null;amostrando=false;$('proc').textContent='Ensaio não realizado.'};
+$('vazamento').onchange=$('crit').onchange=$('guia').onchange=invalidar;
+$('ensaio').onclick=()=>{invalidar();$('proc').textContent='Ensaiando: 60 s simulados em 6 s.';
+  timer=setTimeout(()=>{const q=Procedimento.queda($('vazamento').checked);ensaioOk=Procedimento.aprovado(q,+$('crit').value);$('proc').textContent='Queda de '+n(q,2)+' inHg: '+(ensaioOk?'aprovado.':'reprovado.')},6000)};
+$('iniciar').onclick=()=>{if(amostrando){amostrando=false;return}amostrando=Procedimento.podeIniciar([...document.querySelectorAll('.item')].map(x=>x.checked),ensaioOk);if(!amostrando)$('proc').textContent='Complete os três itens e aprove o ensaio antes de iniciar.'};
 setInterval(()=>{
   const manual=$('modo').value==='manual';$('manual').disabled=!manual;
-  const c={manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
+  const c={amostrar:!$('guia').value||amostrando,sobrecarga:+$('sobrecarga').value,obstruido:$('obstruido').checked,travou:$('travou').checked,manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
   const r=Modelo.passo(s,c),fora=r.indice<90||r.indice>110,k=r.abortado||fora?'er':Math.abs(r.indice-100)>5?'al':'ok';
   $('i').textContent=n(r.indice)+'%';$('i').className=k;
-  const msg=r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
+  const msg=r.disjuntor?'Disjuntor desarmado: retire a sobrecarga e rearme.':r.desligado?'Watchdog: PWM em 0%.':r.parada?'Bomba parada.':r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
   if($('estado').textContent!==msg)$('estado').textContent=msg;
   $('ov').textContent=c.ventoinha+'%'+(r.vs<v('vMin')?' (abaixo da faixa de projeto, 8 a 18,5 m/s)':'');$('of').textContent='+'+c.filtro+'%';$('om').textContent=$('manual').value+'%';
   $('can').textContent=r.can;$('cmd').textContent=n(r.cmd*100)+'%';$('perda').textContent=n(r.perda,2)+' kPa (+'+n(r.aumento)+'%)'+(r.trocar?': trocar':'');$('massa').textContent=n(r.massa,2)+' mg';
   $('vs').textContent=n(r.vs,1)+' m/s';$('dp').textContent=n(r.dp)+' Pa';$('lido').textContent=n(r.lido)+' Pa';$('q').textContent=n(r.qBomba,1)+' / '+n(r.qMax,1)+' L/min';
   const talco=c.talco;torre(r.vs,talco,c.angulo);$('ot').textContent=talco+'%';$('oa').textContent=c.angulo+'°';
   $('conc').textContent='Talco no duto: '+n(Torre.concentracao(talco,r.vs),3)+' g/m³';
+  $('iniciar').textContent=amostrando?'Parar amostragem':'Iniciar amostragem';$('iniciar').disabled=!$('guia').value;$('os').textContent='+'+c.sobrecarga+' A';
+  $('amp').textContent=n(r.corrente)+' A';$('temp').textContent=n(r.temp)+' °C'+(r.reduzir?': carga reduzida':r.alerta?': alerta':'');
   h.push(r.indice);if(h.length>170)h.shift();
   const x=$('g').getContext('2d'),y=v=>140-Math.min(v,200)*0.7,cor=getComputedStyle(document.body).color;
   x.clearRect(0,0,680,140);x.globalAlpha=.15;x.fillStyle=cor;x.fillRect(0,y(110),680,14);x.globalAlpha=1;

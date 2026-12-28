@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -21,3 +21,8 @@ test('modo manual segue o comando', () => assert.strictEqual(rodar({ manual: 40 
 test('perde dados e aborta', () => { const s = Modelo.novo(); assert.strictEqual(Controle.comunicar({ ...s }, false), 'ok'); assert.strictEqual(rodar({ falhaCan: true }, s, 1).can, 'sem dados'); assert.strictEqual(rodar({ falhaCan: true }, s, 2).can, 'abortado'); });
 test('HEPA carregado reduz a vazão e pede troca', () => { const r = rodar({ filtro: 2000, ventoinha: 100 }); assert(r.trocar && r.saturada && r.qMax < 25); assert(!rodar({}).trocar); });
 test('talco acumula massa no filtro', () => assert(rodar({ talco: 100 }).massa > 0));
+test('estanqueidade libera só sem vazamento', () => { assert(Procedimento.aprovado(Procedimento.queda(false), 0.1)); assert(!Procedimento.aprovado(Procedimento.queda(true), 0.5)); assert(!Procedimento.podeIniciar([true, false, true], true)); assert(!Procedimento.podeIniciar([true, true, true], null)); });
+test('carga nominal máxima não alarma', () => { const r = rodar({ ventoinha: 100 }, Modelo.novo(), 600); assert(!r.alerta && !r.disjuntor && r.corrente < 60); });
+test('sobrecarga desarma e trava', () => { const s = Modelo.novo(); rodar({ sobrecarga: 80 }, s); const r = rodar({}, s); assert(r.disjuntor && r.vs === 0 && r.qBomba === 0); });
+test('obstrução reduz a carga', () => { const s = Modelo.novo(); let viu = false; for (let i = 0; i < 900; i++) viu = Modelo.passo(s, { ...base, ventoinha: 100, obstruido: true }).reduzir || viu; assert(viu); });
+test('watchdog zera o PWM após 500 ms', () => { const s = Modelo.novo(); rodar({}, s); assert(!rodar({ travou: true }, s, 2).desligado); assert.strictEqual(rodar({ travou: true }, s, 1).qBomba, 0); });
