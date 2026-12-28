@@ -19,7 +19,7 @@ globalThis.Modelo = {
     s.massa += Torre.concentracao(c.talco || 0, vs) * qBocal * v('dt') / 60; // mg
     const indice = vs > 0 ? qBocal / (vs * A * 60000) * 100 : 0;
     const perda = Escoamento.perdaFiltro(qBomba, aumento);
-    return { ...energia, reduzir: prot.reduzir, desligado: prot.desligado, parada, vs, dp, lido, qBomba, qMax, indice, can, aumento, perda, massa: s.massa, cmd: s.cmd,
+    return { ...energia, reduzir: prot.reduzir, desligado: prot.desligado, parada, qBocal, vEst: s.vEst, vs, dp, lido, qBomba, qMax, indice, can, aumento, perda, massa: s.massa, cmd: s.cmd,
       trocar: aumento >= v('trocaHepa'), saturada: alvo > qMax, abortado: s.abortado };
   }
 };
