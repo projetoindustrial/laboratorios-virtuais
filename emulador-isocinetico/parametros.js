@@ -36,6 +36,11 @@ globalThis.P = {
   uRho: [1, '%', 'premissa', 'Incerteza-padrão da densidade'],
   uVazao: [2, '%', 'premissa', 'Erro máximo da vazão'],
   uBocal: [0.05, 'mm', 'premissa', 'Erro máximo do bocal'],
+  afastamento: [13, 'mm', 'projeto', 'Afastamento mínimo da parede (Method 1)'],
+  tempoPonto: [8, 's', 'premissa', 'Tempo por ponto na varredura'],
+  retencaoCan: [0.1, 's', 'projeto', 'Retenção do último valor'],
+  erroTemp: [1, '°C', 'premissa', 'Erro máximo do sensor de temperatura'],
+  erroPres: [0.5, 'kPa', 'premissa', 'Erro máximo do sensor de pressão'],
   dt: [0.2, 's', 'projeto', 'Ciclo de controle']
 };
 globalThis.v = k => P[k][0];

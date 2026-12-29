@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'registro', 'metrologia', 'cenarios', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'registro', 'metrologia', 'cenarios', 'varredura', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -36,3 +36,9 @@ test('zero e Cp são recuperados', () => { const z = Metrologia.zero('baixa', 20
 test('calibração corrige o índice', () => { const c = { cpReal: 0.76, desvioZero: 20 }; assert(rodar(c).indice > 115); const z = Metrologia.zero('baixa', 20); const r = rodar({ ...c, zeroCorr: z, cpUsado: Metrologia.cp('baixa', 0.76, 20, z) }); assert(Math.abs(r.indice - 100) < 3, r.indice); });
 test('incerteza cresce com sensor pior', () => { const u = s => Metrologia.incerteza(8, s, 6).expandida; assert(u('baixa') < 6 && u('dpf') > 50); });
 test('roteiros prontos são válidos; linha errada é recusada', () => { Object.values(Cenarios.lista).forEach(t => Cenarios.ler(t)); assert.throws(() => Cenarios.ler('5 apagar 1')); });
+test('posições respeitam o afastamento', () => assert.deepStrictEqual(Varredura.posicoes().map(x => +x.toFixed(1)), [13, 23.5, 70.5, 81]));
+test('perfil: velocidade cresce da parede ao centro', () => assert(Varredura.fator(13) < Varredura.fator(23.5) && Varredura.fator(23.5) < Varredura.fator(47)));
+test('varredura incompleta invalida; completa vale', () => { const s = Modelo.novo(), g = Registro.novo(); rodar({ ponto: 0 }, s); for (let p = 0; p < 8; p++) { if (p === 1) assert(Registro.resultado(g, 25, 101.325, true).motivos.includes('varredura incompleta')); for (let i = 0; i < 40; i++) Registro.acumular(g, Modelo.passo(s, { ...base, ponto: p }), 6); } const r = Registro.resultado(g, 25, 101.325, true); assert(r.valida, r.motivos); assert.strictEqual(r.pontos.length, 8); });
+test('erro de temperatura muda o volume; incerteza positiva', () => { const g = campanha({}); assert(Registro.resultado(g, 30, 101.325, true).normal < Registro.resultado(g, 25, 101.325, true).normal); assert(Metrologia.volume(25, 101.3) > 2); });
+test('Kd pequeno mantém a estabilidade', () => assert(Math.abs(rodar({ kd: 0.02 }, Modelo.novo(), 200).indice - 100) < 3));
+test('retém aos 100 ms', () => { const s = Modelo.novo(); rodar({}, s); assert.deepStrictEqual(Modelo.passo(s, { ...base, falhaCan: true }).canPassos.map(p => p.estado), ['retido', 'sem dados']); });

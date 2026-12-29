@@ -19,11 +19,11 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 </style></head><body><main>
 <p><a href="../">Laboratórios Virtuais</a></p>
 <h1>Emulador de amostragem isocinética</h1>
-<p class="aviso">Modelo didático de um projeto que não foi construído. Não há ensaios reais, e os números não servem para laudo.</p>
+<p class="aviso">Modelo didático de um projeto que não foi construído. Não há ensaios reais, e os números não servem para laudo. O duto (94 mm) está abaixo do mínimo do EPA Method 1A (cerca de 102 mm).</p>
 <section aria-labelledby="hp"><h2 id="hp">Painel</h2>
 <div>Índice isocinético</div><div id="i">0%</div><p id="estado" role="status"></p>
 <canvas id="g" width="680" height="140" role="img" aria-label="Histórico do índice; a faixa marca 90 a 110%"></canvas>
-<dl><dt>Velocidade no duto</dt><dd id="vs"></dd><dt>Pressão no Pitot: real</dt><dd id="dp"></dd><dt>Pressão no Pitot: lida</dt><dd id="lido"></dd><dt>Vazão da bomba / limite</dt><dd id="q"></dd></dl></section>
+<dl><dt>Velocidade na sonda</dt><dd id="vs"></dd><dt>Pressão no Pitot: real</dt><dd id="dp"></dd><dt>Pressão no Pitot: lida</dt><dd id="lido"></dd><dt>Vazão da bomba / limite</dt><dd id="q"></dd></dl></section>
 <section><h2>Torre</h2><canvas id="torre" width="300" height="400" style="height:auto;max-width:300px;margin:auto" role="img" aria-label="Torre com colmeia, portas P1, P2 e P3 e sonda em P2"></canvas><p id="conc"></p></section>
 <section><h2>Procedimento</h2>
 <label>Modo<select id="guia"><option value="">Livre</option><option value="1">Guiado</option></select></label>
@@ -36,6 +36,10 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <section><h2>Campanha</h2>
 <label>Temperatura do gás (°C)<input type="number" id="tamb" value="25" min="0" max="60"></label>
 <label>Pressão ambiente (kPa)<input type="number" id="pamb" value="101.3" min="70" max="105" step="0.1"></label>
+<label>Erro do sensor de temperatura (°C)<input type="number" id="errT" value="0" min="-5" max="5" step="0.5"></label>
+<label>Erro do sensor de pressão (kPa)<input type="number" id="errP" value="0" min="-3" max="3" step="0.1"></label>
+<label>Posição da sonda<select id="ponto"><option value="">Uniforme (sem perfil)</option></select></label>
+<button id="varrer">Percorrer os 8 pontos</button>
 <button id="gravar">Iniciar registro</button> <button id="bcsv" disabled>Baixar CSV</button> <button id="brel" disabled>Baixar relatório</button>
 <pre id="rel" style="white-space:pre-wrap;font-size:.85rem">Sem campanha registrada.</pre></section>
 <section><h2>Calibração</h2>
@@ -47,13 +51,14 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <label>Ações ("tempo_s controle valor", uma por linha)<textarea id="roteiro" rows="4" style="width:100%;font:inherit"></textarea></label>
 <button id="rodar">Executar roteiro</button> <p id="cen" role="status"></p></section>
 <section><h2>Energia e temperatura</h2><dl><dt>Corrente em 12,2 V</dt><dd id="amp"></dd><dt>Temperatura</dt><dd id="temp"></dd></dl></section>
-<section><h2>Cadeia de controle</h2><p>Sensores → ECU → CAN → ESP32 → Zynq (PI) → bomba</p><dl><dt>Comunicação</dt><dd id="can"></dd><dt>Comando da bomba</dt><dd id="cmd"></dd><dt>Perda no HEPA</dt><dd id="perda"></dd><dt>Massa coletada</dt><dd id="massa"></dd></dl></section>
+<section><h2>Cadeia de controle</h2><p>Sensores → ECU → CAN → ESP32 → Zynq (PI) → bomba</p><dl><dt>Comunicação</dt><dd id="can"></dd><dt>Comando da bomba</dt><dd id="cmd"></dd><dt>Perda no HEPA</dt><dd id="perda"></dd><dt>Massa coletada</dt><dd id="massa"></dd></dl><p>Eventos da comunicação (passos de 100 ms)</p><pre id="log"></pre></section>
 <section><h2>Comandos</h2>
 <label>Vibrador de talco: <output id="ot"></output><input type="range" id="talco" min="0" max="100" value="30"></label>
 <label>Ventoinha: <output id="ov"></output><input type="range" id="ventoinha" min="10" max="100" value="50"></label>
 <label>Sensor de pressão<select id="sensor"><option value="baixa">0–500 Pa, ±1,25 Pa (decidido)</option><option value="dpf">DPF, erro de ±75 Pa (anterior)</option><option value="map">MAP absoluto, erro de ±1150 Pa (anterior)</option></select></label>
 <label>Controle da bomba<select id="modo"><option value="auto">Automático (PI)</option><option value="manual">Manual</option></select></label>
 <label>Comando manual: <output id="om"></output><input type="range" id="manual" min="0" max="100" value="40" disabled></label>
+<label>Ganho derivativo (Kd)<input type="number" id="kd" value="0" min="0" max="0.2" step="0.01"></label>
 <label>Bocal<select id="bocal"><option value="6">6 mm (decidido)</option><option value="7.75">7,75 mm (anterior)</option></select></label>
 <label>Bomba<select id="bomba"><option value="40">40 L/min (projeto)</option><option value="80">80 L/min (hipótese)</option></select></label></section>
 <section><h2>Falhas</h2>
@@ -70,7 +75,7 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <section><details><summary>Parâmetros e origem</summary><dl id="par"></dl></details></section>
 <p>Simplificações: ar a 1,17 kg/m³, Cp suposto de 0,84, erro do sensor oscilando em metade da faixa, vazamento e perda do filtro arbitrários.</p>
 </main>
-<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="protecao.js"></script><script src="procedimento.js"></script><script src="registro.js"></script><script src="metrologia.js"></script><script src="cenarios.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
+<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="protecao.js"></script><script src="procedimento.js"></script><script src="registro.js"></script><script src="metrologia.js"></script><script src="cenarios.js"></script><script src="varredura.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
 <script>
 const $=id=>document.getElementById(id),n=(v,d=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
 let s,h;const reiniciar=()=>{s=Modelo.novo(+$('semente').value||1);h=[]};reiniciar();$('semente').onchange=reiniciar;
@@ -85,9 +90,12 @@ $('limpar').onclick=()=>{zeroCorr=0;cpUsado=v('cp');mostrarCal()};
 for(const nome of Object.keys(Cenarios.lista))$('pronto').add(new Option(nome));
 ($('pronto').onchange=()=>{$('roteiro').value=Cenarios.lista[$('pronto').value]})();
 $('rodar').onclick=()=>{try{fila=Cenarios.ler($('roteiro').value)}catch(e){$('cen').textContent=e.message;return}reiniciar();t0=0;$('cen').textContent='Roteiro em execução.'};
+let varrendo=null,canAnt='ok',logCan=[];
+Varredura.pontos().forEach((p,i)=>$('ponto').add(new Option(p.nome+': '+n(p.mm,1)+' mm da parede',i)));
+$('varrer').onclick=()=>{if(varrendo!==null||gravando)return;varrendo=0;$('ponto').value=0;$('gravar').click()};
 const aplicar=a=>{const el=$(a.id);if(el.type==='checkbox')el.checked=!!a.valor;else el.value=a.valor;el.dispatchEvent(new Event('change'))};
 let ensaioOk=null,amostrando=false,timer,camp=null,gravando=false;
-const texto=()=>{const r=Registro.resultado(camp,+$('tamb').value,+$('pamb').value||101.325,ensaioOk),vel=camp.serie.length?camp.serie.reduce((a,l)=>a+l[1],0)/camp.serie.length:0;if(vel>0)r.u=Metrologia.incerteza(vel,$('sensor').value,+$('bocal').value);return Registro.relatorio(camp,r)};
+const texto=()=>{const r=Registro.resultado(camp,+$('tamb').value+ +$('errT').value,(+$('pamb').value||101.325)+ +$('errP').value,ensaioOk),vel=camp.serie.length?camp.serie.reduce((a,l)=>a+l[1],0)/camp.serie.length:0;if(vel>0)r.u=Metrologia.incerteza(vel,$('sensor').value,+$('bocal').value);r.tempLida=+$('tamb').value+ +$('errT').value;r.presLida=(+$('pamb').value||101.325)+ +$('errP').value;r.uVolume=Metrologia.volume(r.tempLida,r.presLida);return Registro.relatorio(camp,r)};
 const baixar=(nome,conteudo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+conteudo],{type:'text/plain;charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('gravar').onclick=()=>{gravando=!gravando;if(gravando)camp=Registro.novo();else $('rel').textContent=texto();$('gravar').textContent=gravando?'Encerrar registro':'Iniciar registro';$('bcsv').disabled=$('brel').disabled=gravando};
 $('bcsv').onclick=()=>baixar('amostragem-simulada.csv',Registro.csv(camp));
@@ -101,7 +109,7 @@ setInterval(()=>{
   while(fila.length&&fila[0].t<=t0){aplicar(fila.shift());if(!fila.length)$('cen').textContent='Todas as ações do roteiro foram aplicadas.'}
   t0+=v('dt');
   const manual=$('modo').value==='manual';$('manual').disabled=!manual;
-  const c={desvioZero:+$('desvioZero').value,zeroCorr,cpUsado,amostrar:!$('guia').value||amostrando,sobrecarga:+$('sobrecarga').value,obstruido:$('obstruido').checked,travou:$('travou').checked,manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
+  const c={kd:+$('kd').value,ponto:$('ponto').value===''?null:+$('ponto').value,desvioZero:+$('desvioZero').value,zeroCorr,cpUsado,amostrar:!$('guia').value||amostrando,sobrecarga:+$('sobrecarga').value,obstruido:$('obstruido').checked,travou:$('travou').checked,manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
   const r=Modelo.passo(s,c),fora=r.indice<90||r.indice>110,k=r.abortado||fora?'er':Math.abs(r.indice-100)>5?'al':'ok';
   $('i').textContent=n(r.indice)+'%';$('i').className=k;
   const msg=r.disjuntor?'Disjuntor desarmado: retire a sobrecarga e rearme.':r.desligado?'Watchdog: PWM em 0%.':r.parada?'Bomba parada.':r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
@@ -115,6 +123,8 @@ setInterval(()=>{
   $('amp').textContent=n(r.corrente)+' A';$('temp').textContent=n(r.temp)+' °C'+(r.reduzir?': carga reduzida':r.alerta?': alerta':'');
   if(gravando){Registro.acumular(camp,r,c.bocal);Registro.evento(camp,msg);$('rel').textContent='Registrando: '+n(camp.tempo,1)+' s';}
   const u=Metrologia.incerteza(Math.max(r.vs,0.1),c.sensor,c.bocal);$('inc').textContent='Incerteza expandida do índice (k = 2): ±'+n(u.expandida,1)+'%';
+  for(const p of r.canPassos)if(p.estado!==canAnt){canAnt=p.estado;logCan=[...logCan,n(p.t,1)+' s  '+p.estado].slice(-6);$('log').textContent=logCan.join('\n')}
+  if(varrendo!==null){if(!gravando){varrendo=null}else if(!r.parada&&(varrendo+=v('dt'))>=v('tempoPonto')-0.01){varrendo=0;const prox=+$('ponto').value+1;if(prox<8)$('ponto').value=prox;else{varrendo=null;$('gravar').click()}}}
   h.push(r.indice);if(h.length>170)h.shift();
   const x=$('g').getContext('2d'),y=v=>140-Math.min(v,200)*0.7,cor=getComputedStyle(document.body).color;
   x.clearRect(0,0,680,140);x.globalAlpha=.15;x.fillStyle=cor;x.fillRect(0,y(110),680,14);x.globalAlpha=1;
