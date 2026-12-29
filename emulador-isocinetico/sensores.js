@@ -7,6 +7,7 @@
     t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
-  const ler = (s, dp, tipo) => Math.max(0, dp + erro(tipo) * (0.5 * Math.sin(s.t * 0.7) + 0.2 * (2 * aleatorio(s) - 1)));
-  g.Sensores = { erro, aleatorio, ler };
+  const bruto = (s, dp, tipo) => dp + erro(tipo) * (0.5 * Math.sin(s.t * 0.7) + 0.2 * (2 * aleatorio(s) - 1));
+  const ler = (s, dp, tipo) => Math.max(0, bruto(s, dp, tipo));
+  g.Sensores = { erro, aleatorio, ler, bruto };
 })(globalThis);
