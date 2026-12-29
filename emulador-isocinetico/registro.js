@@ -33,6 +33,7 @@
     `Massa coletada: ${br(res.massa, 3)} mg`, `Concentração: ${br(res.conc, 3)} g/m³`,
     `Índice isocinético (instrumentos): ${br(res.indice, 1)}%`,
     `Amostra: ${res.valida ? 'válida' : 'inválida (' + res.motivos.join('; ') + ')'}`, '',
+    ...(res.u ? [`Incerteza expandida do índice (k = 2): ±${br(res.u.expandida, 1)}%`, ...res.u.itens.map(([f, x]) => `  ${f}: u = ${br(x)}%`), ''] : []),
     'Só o emulador conhece este valor:', `Índice isocinético verdadeiro no bocal: ${br(res.indiceReal, 1)}%`, '',
     'Eventos:', ...g.eventos.map(e => `${br(e.t, 1)} s  ${e.texto}`)].join('\n');
   g.Registro = { novo, acumular, evento, resultado, csv, relatorio };

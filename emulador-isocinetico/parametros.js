@@ -32,6 +32,10 @@ globalThis.P = {
   quedaNormal: [0.02, 'inHg', 'premissa', 'Queda no ensaio sem vazamento'],
   quedaVazando: [6, 'inHg', 'premissa', 'Queda no ensaio com vazamento'],
   duracaoMin: [60, 's', 'premissa', 'Duração mínima da amostra'],
+  uCp: [0.01, '', 'premissa', 'Incerteza-padrão do Cp'],
+  uRho: [1, '%', 'premissa', 'Incerteza-padrão da densidade'],
+  uVazao: [2, '%', 'premissa', 'Erro máximo da vazão'],
+  uBocal: [0.05, 'mm', 'premissa', 'Erro máximo do bocal'],
   dt: [0.2, 's', 'projeto', 'Ciclo de controle']
 };
 globalThis.v = k => P[k][0];

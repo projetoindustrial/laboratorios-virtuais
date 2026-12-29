@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'registro', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
+for (const m of ['parametros', 'escoamento', 'sensores', 'controle', 'protecao', 'procedimento', 'registro', 'metrologia', 'cenarios', 'modelo', 'torre']) require(`../emulador-isocinetico/${m}.js`);
 const base = { ventoinha: 50, bocal: 6, sensor: 'baixa', bomba: 40, filtro: 0, vazamento: false, falhaCan: false };
 const rodar = (c, s = Modelo.novo(), n = 100) => { let r; for (let i = 0; i < n; i++) r = Modelo.passo(s, { ...base, ...c }); return r; };
 test('nominal fica na faixa', () => { const r = rodar({}); assert(r.indice > 95 && r.indice < 105, r.indice); });
@@ -32,3 +32,7 @@ test('correção para 25 °C', () => { const r = Registro.resultado(campanha({})
 test('vazamento engana os instrumentos', () => { const r = Registro.resultado(campanha({ vazamento: true }), 25, 101.325, null); assert(r.indice > 95 && r.indiceReal < 90); assert(!r.valida); });
 test('curta duração invalida', () => assert(!Registro.resultado(campanha({}, 10), 25, 101.325, true).valida));
 test('CSV e relatório marcados como simulados', () => { const g = campanha({}); assert(Registro.csv(g).startsWith('# SIMULADO')); assert(Registro.relatorio(g, Registro.resultado(g, 25, 101.325, true)).includes('SIMULADO')); });
+test('zero e Cp são recuperados', () => { const z = Metrologia.zero('baixa', 20); assert(Math.abs(z - 20) < 0.3, z); const cp = Metrologia.cp('baixa', 0.8, 20, z); assert(Math.abs(cp - 0.8) < 0.005, cp); });
+test('calibração corrige o índice', () => { const c = { cpReal: 0.76, desvioZero: 20 }; assert(rodar(c).indice > 115); const z = Metrologia.zero('baixa', 20); const r = rodar({ ...c, zeroCorr: z, cpUsado: Metrologia.cp('baixa', 0.76, 20, z) }); assert(Math.abs(r.indice - 100) < 3, r.indice); });
+test('incerteza cresce com sensor pior', () => { const u = s => Metrologia.incerteza(8, s, 6).expandida; assert(u('baixa') < 6 && u('dpf') > 50); });
+test('roteiros prontos são válidos; linha errada é recusada', () => { Object.values(Cenarios.lista).forEach(t => Cenarios.ler(t)); assert.throws(() => Cenarios.ler('5 apagar 1')); });

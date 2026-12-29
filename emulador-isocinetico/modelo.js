@@ -5,9 +5,9 @@ globalThis.Modelo = {
     const prot = Protecao.antes(s, c);
     const vs = Escoamento.velocidade(prot.ventoinha), dp = Escoamento.pressao(vs, c.cpReal, c.angulo), A = Escoamento.areaBocal(c.bocal);
     let lido = 0;
-    for (let i = 0; i < 2; i++) { s.t += v('dt') / 2; lido += Sensores.ler(s, dp, c.sensor) / 2; } // aquisição a 10 Hz
+    for (let i = 0; i < 2; i++) { s.t += v('dt') / 2; lido += Math.max(0, Sensores.ler(s, dp + (c.desvioZero || 0), c.sensor) - (c.zeroCorr || 0)) / 2; } // aquisição a 10 Hz
     const can = Controle.comunicar(s, c.falhaCan);
-    if (!c.falhaCan) s.vEst += 0.5 * (v('cp') * Math.sqrt(2 * lido / v('rho')) - s.vEst);
+    if (!c.falhaCan) s.vEst += 0.5 * ((c.cpUsado || v('cp')) * Math.sqrt(2 * lido / v('rho')) - s.vEst);
     const aumento = c.filtro + s.massa * v('perdaPorMg'); // % sobre o HEPA limpo
     const qMax = Escoamento.vazaoMaxima(c.bomba, aumento);
     const alvo = s.vEst * A * 60000;

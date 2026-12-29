@@ -38,6 +38,14 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <label>Pressão ambiente (kPa)<input type="number" id="pamb" value="101.3" min="70" max="105" step="0.1"></label>
 <button id="gravar">Iniciar registro</button> <button id="bcsv" disabled>Baixar CSV</button> <button id="brel" disabled>Baixar relatório</button>
 <pre id="rel" style="white-space:pre-wrap;font-size:.85rem">Sem campanha registrada.</pre></section>
+<section><h2>Calibração</h2>
+<label>Desvio de zero do transdutor (Pa)<input type="number" id="desvioZero" value="0" min="-50" max="50"></label>
+<button id="zerar">Zerar (ventoinha parada)</button> <button id="calcp">Calibrar Cp</button> <button id="limpar">Descartar calibração</button>
+<p id="cal" role="status">Sem calibração: zero 0 Pa, Cp 0,84.</p><p id="inc"></p></section>
+<section><h2>Cenários</h2>
+<label>Roteiro pronto<select id="pronto"></select></label>
+<label>Ações ("tempo_s controle valor", uma por linha)<textarea id="roteiro" rows="4" style="width:100%;font:inherit"></textarea></label>
+<button id="rodar">Executar roteiro</button> <p id="cen" role="status"></p></section>
 <section><h2>Energia e temperatura</h2><dl><dt>Corrente em 12,2 V</dt><dd id="amp"></dd><dt>Temperatura</dt><dd id="temp"></dd></dl></section>
 <section><h2>Cadeia de controle</h2><p>Sensores → ECU → CAN → ESP32 → Zynq (PI) → bomba</p><dl><dt>Comunicação</dt><dd id="can"></dd><dt>Comando da bomba</dt><dd id="cmd"></dd><dt>Perda no HEPA</dt><dd id="perda"></dd><dt>Massa coletada</dt><dd id="massa"></dd></dl></section>
 <section><h2>Comandos</h2>
@@ -62,15 +70,24 @@ canvas{width:100%;height:140px;display:block}a{color:inherit}
 <section><details><summary>Parâmetros e origem</summary><dl id="par"></dl></details></section>
 <p>Simplificações: ar a 1,17 kg/m³, Cp suposto de 0,84, erro do sensor oscilando em metade da faixa, vazamento e perda do filtro arbitrários.</p>
 </main>
-<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="protecao.js"></script><script src="procedimento.js"></script><script src="registro.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
+<script src="parametros.js"></script><script src="escoamento.js"></script><script src="sensores.js"></script><script src="controle.js"></script><script src="protecao.js"></script><script src="procedimento.js"></script><script src="registro.js"></script><script src="metrologia.js"></script><script src="cenarios.js"></script><script src="modelo.js"></script><script src="torre.js"></script>
 <script>
 const $=id=>document.getElementById(id),n=(v,d=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
 let s,h;const reiniciar=()=>{s=Modelo.novo(+$('semente').value||1);h=[]};reiniciar();$('semente').onchange=reiniciar;
 for(const [val,un,orig,nome] of Object.values(P)){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=nome+' ('+orig+')';d.textContent=n(val,2)+' '+un;$('par').append(t,d)}
 $('rearmar').onclick=()=>{if(!$('falhaCan').checked&&!+$('sobrecarga').value)reiniciar()};
 const torre=Torre.criar($('torre'));
+let zeroCorr=0,cpUsado=v('cp'),fila=[],t0=0;
+const mostrarCal=()=>{$('cal').textContent='Zero corrigido: '+n(zeroCorr,2)+' Pa. Cp em uso: '+n(cpUsado,3)+'.'};
+$('zerar').onclick=()=>{zeroCorr=Metrologia.zero($('sensor').value,+$('desvioZero').value);mostrarCal()};
+$('calcp').onclick=()=>{cpUsado=Metrologia.cp($('sensor').value,+$('cpReal').value||v('cp'),+$('desvioZero').value,zeroCorr);mostrarCal()};
+$('limpar').onclick=()=>{zeroCorr=0;cpUsado=v('cp');mostrarCal()};
+for(const nome of Object.keys(Cenarios.lista))$('pronto').add(new Option(nome));
+($('pronto').onchange=()=>{$('roteiro').value=Cenarios.lista[$('pronto').value]})();
+$('rodar').onclick=()=>{try{fila=Cenarios.ler($('roteiro').value)}catch(e){$('cen').textContent=e.message;return}reiniciar();t0=0;$('cen').textContent='Roteiro em execução.'};
+const aplicar=a=>{const el=$(a.id);if(el.type==='checkbox')el.checked=!!a.valor;else el.value=a.valor;el.dispatchEvent(new Event('change'))};
 let ensaioOk=null,amostrando=false,timer,camp=null,gravando=false;
-const texto=()=>Registro.relatorio(camp,Registro.resultado(camp,+$('tamb').value,+$('pamb').value||101.325,ensaioOk));
+const texto=()=>{const r=Registro.resultado(camp,+$('tamb').value,+$('pamb').value||101.325,ensaioOk),vel=camp.serie.length?camp.serie.reduce((a,l)=>a+l[1],0)/camp.serie.length:0;if(vel>0)r.u=Metrologia.incerteza(vel,$('sensor').value,+$('bocal').value);return Registro.relatorio(camp,r)};
 const baixar=(nome,conteudo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+conteudo],{type:'text/plain;charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('gravar').onclick=()=>{gravando=!gravando;if(gravando)camp=Registro.novo();else $('rel').textContent=texto();$('gravar').textContent=gravando?'Encerrar registro':'Iniciar registro';$('bcsv').disabled=$('brel').disabled=gravando};
 $('bcsv').onclick=()=>baixar('amostragem-simulada.csv',Registro.csv(camp));
@@ -81,8 +98,10 @@ $('ensaio').onclick=()=>{invalidar();$('proc').textContent='Ensaiando: 60 s simu
   timer=setTimeout(()=>{const q=Procedimento.queda($('vazamento').checked);ensaioOk=Procedimento.aprovado(q,+$('crit').value);$('proc').textContent='Queda de '+n(q,2)+' inHg: '+(ensaioOk?'aprovado.':'reprovado.')},6000)};
 $('iniciar').onclick=()=>{if(amostrando){amostrando=false;return}amostrando=Procedimento.podeIniciar([...document.querySelectorAll('.item')].map(x=>x.checked),ensaioOk);if(!amostrando)$('proc').textContent='Complete os três itens e aprove o ensaio antes de iniciar.'};
 setInterval(()=>{
+  while(fila.length&&fila[0].t<=t0){aplicar(fila.shift());if(!fila.length)$('cen').textContent='Todas as ações do roteiro foram aplicadas.'}
+  t0+=v('dt');
   const manual=$('modo').value==='manual';$('manual').disabled=!manual;
-  const c={amostrar:!$('guia').value||amostrando,sobrecarga:+$('sobrecarga').value,obstruido:$('obstruido').checked,travou:$('travou').checked,manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
+  const c={desvioZero:+$('desvioZero').value,zeroCorr,cpUsado,amostrar:!$('guia').value||amostrando,sobrecarga:+$('sobrecarga').value,obstruido:$('obstruido').checked,travou:$('travou').checked,manual:manual?+$('manual').value:null,talco:+$('talco').value,angulo:+$('angulo').value,cpReal:+$('cpReal').value||v('cp'),bocal:+$('bocal').value,ventoinha:+$('ventoinha').value,sensor:$('sensor').value,bomba:+$('bomba').value,filtro:+$('filtro').value,vazamento:$('vazamento').checked,falhaCan:$('falhaCan').checked};
   const r=Modelo.passo(s,c),fora=r.indice<90||r.indice>110,k=r.abortado||fora?'er':Math.abs(r.indice-100)>5?'al':'ok';
   $('i').textContent=n(r.indice)+'%';$('i').className=k;
   const msg=r.disjuntor?'Disjuntor desarmado: retire a sobrecarga e rearme.':r.desligado?'Watchdog: PWM em 0%.':r.parada?'Bomba parada.':r.abortado?'Amostragem abortada: rearme depois de restaurar a ECU.':r.saturada?'Bomba no limite: não alcança a velocidade do duto.':fora?'Amostra inválida: fora de 90 a 110%.':'Amostra dentro da faixa de 90 a 110%.';
@@ -95,6 +114,7 @@ setInterval(()=>{
   $('iniciar').textContent=amostrando?'Parar amostragem':'Iniciar amostragem';$('iniciar').disabled=!$('guia').value;$('os').textContent='+'+c.sobrecarga+' A';
   $('amp').textContent=n(r.corrente)+' A';$('temp').textContent=n(r.temp)+' °C'+(r.reduzir?': carga reduzida':r.alerta?': alerta':'');
   if(gravando){Registro.acumular(camp,r,c.bocal);Registro.evento(camp,msg);$('rel').textContent='Registrando: '+n(camp.tempo,1)+' s';}
+  const u=Metrologia.incerteza(Math.max(r.vs,0.1),c.sensor,c.bocal);$('inc').textContent='Incerteza expandida do índice (k = 2): ±'+n(u.expandida,1)+'%';
   h.push(r.indice);if(h.length>170)h.shift();
   const x=$('g').getContext('2d'),y=v=>140-Math.min(v,200)*0.7,cor=getComputedStyle(document.body).color;
   x.clearRect(0,0,680,140);x.globalAlpha=.15;x.fillStyle=cor;x.fillRect(0,y(110),680,14);x.globalAlpha=1;
