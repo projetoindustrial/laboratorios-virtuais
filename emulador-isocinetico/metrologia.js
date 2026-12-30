@@ -14,6 +14,10 @@ globalThis.Metrologia = {
     });
     return pontos.reduce((a, b) => a + b) / pontos.length;
   },
+  volume(tempC, kPa) {
+    const r3 = Math.sqrt(3);
+    return 2 * Math.hypot(v('uVazao') / r3, v('erroTemp') / r3 / (tempC + 273.15) * 100, v('erroPres') / r3 / kPa * 100);
+  },
   incerteza(vel, sensor, bocal) {
     const r3 = Math.sqrt(3), dp = Escoamento.pressao(vel);
     const itens = [ // [fonte, incerteza-padrão relativa do índice, em %]
