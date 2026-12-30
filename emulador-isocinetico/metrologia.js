@@ -21,7 +21,7 @@ globalThis.Metrologia = {
   incerteza(vel, sensor, bocal) {
     const r3 = Math.sqrt(3), dp = Escoamento.pressao(vel);
     const itens = [ // [fonte, incerteza-padrão relativa do índice, em %]
-      ['Transdutor de pressão', 0.5 * Sensores.erro(sensor) / r3 / dp * 100],
+      ['Transdutor de pressão', 0.5 * Sensores.erro(sensor, dp) / r3 / dp * 100],
       ['Cp', v('uCp') / v('cp') * 100],
       ['Densidade do ar', 0.5 * v('uRho')],
       ['Medição de vazão', v('uVazao') / r3],

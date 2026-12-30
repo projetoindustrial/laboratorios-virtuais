@@ -42,3 +42,4 @@ test('varredura incompleta invalida; completa vale', () => { const s = Modelo.no
 test('erro de temperatura muda o volume; incerteza positiva', () => { const g = campanha({}); assert(Registro.resultado(g, 30, 101.325, true).normal < Registro.resultado(g, 25, 101.325, true).normal); assert(Metrologia.volume(25, 101.3) > 2); });
 test('Kd pequeno mantém a estabilidade', () => assert(Math.abs(rodar({ kd: 0.02 }, Modelo.novo(), 200).indice - 100) < 3));
 test('retém aos 100 ms', () => { const s = Modelo.novo(); rodar({}, s); assert.deepStrictEqual(Modelo.passo(s, { ...base, falhaCan: true }).canPassos.map(p => p.estado), ['retido', 'sem dados']); });
+test('SDP810: erro de zero mais 3% da leitura', () => { assert(Math.abs(Sensores.erro('baixa', 53) - 1.69) < 0.001); assert.strictEqual(Sensores.erro('dpf', 53), 75); });
